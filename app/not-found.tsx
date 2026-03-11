@@ -3,11 +3,10 @@
 
 import { Button } from "@/components/ui/button";
 // import { Card } from "@/components/ui/card";
-import { Avatar } from "@/components/ui/avatar";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
 import { OptimizedImage } from "@/components/OptimizedImage";
+import { Avatar } from "@/components/ui/avatar";
 
 export default function NotFound() {
   const router = useRouter();

@@ -10,9 +10,9 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { LoanApplication } from "@/app/services/traderService";
 import { useState } from "react";
 import { ApproveLoanModal } from "./ApproveLoanModal";
+import { LoanApplication } from "@/app/services/traderService";
 
 const ActionsCell = ({ loan }: { loan: LoanApplication }) => {
   const [showApproveModal, setShowApproveModal] = useState(false);

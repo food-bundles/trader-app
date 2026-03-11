@@ -27,6 +27,33 @@ import { WithdrawRequests } from "./_components/WithdrawRequests";
 import toast from "react-hot-toast";
 import { formatDateTime } from "@/lib/reusableFunctions";
 import Link from "next/link";
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
+import { setToken } from "./hooks/axiosClient";
+
+function TokenHandler() {
+  const searchParams = useSearchParams();
+
+  useEffect(() => {
+    const token = searchParams.get('token');
+    if (token) {
+      const isProduction = process.env.NODE_ENV === "production";
+      const secureAttribute = isProduction ? "secure;" : "";
+      document.cookie = `auth-token=${encodeURIComponent(
+        token
+      )}; path=/; max-age=86400; ${secureAttribute} samesite=lax`;
+      
+      localStorage.setItem("auth-token", token);
+      setToken(token);
+      
+      const url = new URL(window.location.href);
+      url.searchParams.delete('token');
+      window.history.replaceState({}, '', url.toString());
+    }
+  }, [searchParams]);
+
+  return null;
+}
 
 export default function TraderDashboardPage() {
   const [wallet, setWallet] = useState<TraderWallet | null>(null);
@@ -281,7 +308,11 @@ export default function TraderDashboardPage() {
   ];
 
   return (
-    <div className="p-2">
+    <>
+      <Suspense fallback={null}>
+        <TokenHandler />
+      </Suspense>
+      <div className="p-2">
       <div className="mb-4 flex items-start justify-between">
         <div>
           <h1 className="text-lg font-bold text-gray-900">
@@ -292,7 +323,7 @@ export default function TraderDashboardPage() {
           </p>
         </div>
         {delegationStatus === "APPROVED" && (
-          <Link href="/traders/settings/manage">
+          <Link href="/settings/manage">
             <Button className="relative bg-green-600 hover:bg-green-700 flex items-center gap-2 cursor-pointer shadow-lg">
               <span className="absolute -top-1 -right-1 flex h-3 w-3">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
@@ -653,5 +684,6 @@ export default function TraderDashboardPage() {
         }}
       />
     </div>
+    </>
   );
 }

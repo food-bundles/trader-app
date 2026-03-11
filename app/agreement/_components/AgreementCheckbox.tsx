@@ -9,7 +9,7 @@ export default function AgreementCheckbox() {
     if (agreed) {
       localStorage.setItem("traderAgreementAccepted", "true");
       document.cookie = "traderAgreementAccepted=true; path=/; max-age=31536000"; // 1 year
-      window.location.href = "/traders";
+      window.location.href = "/";
     }
   };
 
@@ -31,7 +31,7 @@ export default function AgreementCheckbox() {
       <button
         onClick={handleAccept}
         disabled={!agreed}
-        className="w-full bg-primary text-primary-foreground py-2.5 sm:py-2 px-4 text-sm sm:text-base rounded-lg font-semibold disabled:opacity-50 disabled:cursor-not-allowed hover:bg-primary/90 transition-colors"
+        className="w-full bg-green-600 text-primary-foreground py-2.5 sm:py-2 px-4 text-sm sm:text-base rounded-lg font-semibold disabled:opacity-50 disabled:cursor-not-allowed hover:bg-primary/90 transition-colors"
       >
         Accept Agreement
       </button>

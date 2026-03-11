@@ -1,4 +1,4 @@
-import AuthenticatorManagement from "@/components/shared/authenticator-management";
+import AuthenticatorManagement from "./_components/authenticator-management";
 
 export default function AuthenticatorManagementPage() {
   return (

@@ -15,38 +15,38 @@ import {
   Handshake,
   NotebookPen,
 } from "lucide-react";
-import NotificationsDrawer from "@/app/(private)/restaurant/_components/notificationDrawer";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import { authService } from "@/app/services/authService";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { MdSystemSecurityUpdate } from "react-icons/md";
+import { authService } from "../services/authService";
+import NotificationsDrawer from "./notificationDrawer";
 
 const menuItems = [
-  { icon: LayoutDashboard, label: "Dashboard", href: "/traders" },
-  { icon: CreditCard, label: "Credits Applications", href: "/traders/credit" },
-  { icon: Ticket, label: "Vouchers", href: "/traders/vouchers" },
-  { icon: ShoppingCart, label: "Orders", href: "/traders/orders" },
+  { icon: LayoutDashboard, label: "Dashboard", href: "/" },
+  { icon: CreditCard, label: "Credits Applications", href: "/credit" },
+  { icon: Ticket, label: "Vouchers", href: "/vouchers" },
+  { icon: ShoppingCart, label: "Orders", href: "/orders" },
   {
     icon: Settings,
     label: "Settings",
-    href: "/traders/settings",
+    href: "/settings",
     subItems: [
       {
         icon: Handshake,
         label: "Delegation",
-        href: "/traders/settings/manage",
+        href: "/settings/manage",
       },
       {
         icon: NotebookPen,
         label: "Historic",
-        href: "/traders/settings/delegation-history",
+        href: "/settings/delegation-history",
       },
       {
         icon: MdSystemSecurityUpdate,
         label: "Authenticator",
-        href: "/traders/settings/authenticator",
+        href: "/settings/authenticator",
       },
     ],
   },

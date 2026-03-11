@@ -1,6 +1,6 @@
 /* eslint-disable react/no-unescaped-entities */
 "use client";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import AgreementCheckbox from "./_components/AgreementCheckbox";
 import { useRouter } from "next/navigation";
 
@@ -10,10 +10,9 @@ export default function TraderAgreementPage() {
 
   useEffect(() => {
     setIsClient(true);
-    // Check if user already accepted agreement
     const accepted = localStorage.getItem("traderAgreementAccepted") === "true";
     if (accepted) {
-      router.push("/traders");
+      router.push("/");
     }
   }, [router]);
 

@@ -12,8 +12,8 @@ import {
 } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { notificationService } from "@/app/services/notificationService";
-import NotificationsDrawer from "@/app/(private)/restaurant/_components/notificationDrawer";
 import { usePathname } from "next/navigation";
+import NotificationsDrawer from "./notificationDrawer";
 
 interface TraderHeaderProps {
   onMenuClick: () => void;
