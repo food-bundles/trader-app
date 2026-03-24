@@ -1,13 +1,14 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { traderService } from "@/app/services/traderService";
+import { authService } from "@/app/services/authService";
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
 
@@ -26,6 +27,37 @@ export function WithdrawModal({ isOpen, onClose, onSuccess }: WithdrawModalProps
     accountNumber: "",
     accountName: "",
   });
+  const [userPhone, setUserPhone] = useState("");
+
+  useEffect(() => {
+    const fetchUserData = async () => {
+      try {
+        const response = await authService.getCurrentUser();
+        const username = response?.user?.username || response?.user?.name || "";
+        const phone = response?.user?.phone || response?.user?.phoneNumber || "";
+        if (username) {
+          setFormData(prev => ({ ...prev, accountName: username }));
+        }
+        if (phone) {
+          setUserPhone(phone);
+        }
+      } catch (error) {
+        console.error("Failed to fetch user data:", error);
+      }
+    };
+
+    if (isOpen) {
+      fetchUserData();
+    }
+  }, [isOpen]);
+
+  const handlePaymentMethodChange = (value: string) => {
+    setFormData(prev => ({
+      ...prev,
+      paymentMethod: value,
+      accountNumber: value === "momo" || value === "momopay" ? userPhone : ""
+    }));
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -72,13 +104,13 @@ export function WithdrawModal({ isOpen, onClose, onSuccess }: WithdrawModalProps
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="sm:max-w-md border-2 border-green-600">
         <DialogHeader>
-          <DialogTitle>Withdraw Funds</DialogTitle>
+          <DialogTitle className="text-center font-bold">Withdraw Funds</DialogTitle>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <Label htmlFor="withdrawType">Withdraw From</Label>
+          <div className="space-y-2">
+            <Label htmlFor="withdrawType">Withdraw type</Label>
             <Select
               value={formData.withdrawType}
               onValueChange={(value: "BALANCE" | "COMMISSION") =>
@@ -95,7 +127,7 @@ export function WithdrawModal({ isOpen, onClose, onSuccess }: WithdrawModalProps
             </Select>
           </div>
 
-          <div>
+          <div className="space-y-2">
             <Label htmlFor="amount">Amount (RWF)</Label>
             <Input
               id="amount"
@@ -107,36 +139,56 @@ export function WithdrawModal({ isOpen, onClose, onSuccess }: WithdrawModalProps
             />
           </div>
 
-          <div>
+          <div className="space-y-2">
             <Label htmlFor="paymentMethod">Payment Method</Label>
-            <Input
-              id="paymentMethod"
-              placeholder="e.g., MOMO PAY, Mobile Money"
+            <Select
               value={formData.paymentMethod}
-              onChange={(e) => setFormData({ ...formData, paymentMethod: e.target.value })}
-              required
-            />
+              onValueChange={handlePaymentMethodChange}
+            >
+              <SelectTrigger className={`w-full h-10 ${
+                formData.paymentMethod === "momo" ? "text-green-600" :
+                formData.paymentMethod === "momopay" ? "text-green-600" :
+                formData.paymentMethod === "bank" ? "text-blue-600" : ""
+              }`}>
+                <SelectValue placeholder="Select payment method" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="momo">
+                  <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                    MoMo
+                  </span>
+                </SelectItem>
+                <SelectItem value="momopay">
+                  <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                    MoMo Pay
+                  </span>
+                </SelectItem>
+                <SelectItem value="bank">
+                  <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                    Bank Account
+                  </span>
+                </SelectItem>
+              </SelectContent>
+            </Select>
           </div>
 
-          <div>
-            <Label htmlFor="accountNumber">Account Number</Label>
+          <div className="space-y-2">
+            <Label htmlFor="accountNumber">
+              {formData.paymentMethod === "bank" ? "Bank Account Number" : "Phone Number"}
+            </Label>
             <Input
               id="accountNumber"
-              placeholder="e.g., 0781632401"
+              placeholder={
+                formData.paymentMethod === "bank" 
+                  ? "e.g., 000000000000000" 
+                  : formData.paymentMethod === "momo" || formData.paymentMethod === "momopay"
+                  ? "e.g., 0781632401"
+                  : "Select payment method first"
+              }
               value={formData.accountNumber}
               onChange={(e) => setFormData({ ...formData, accountNumber: e.target.value })}
               required
-            />
-          </div>
-
-          <div>
-            <Label htmlFor="accountName">Account Name</Label>
-            <Input
-              id="accountName"
-              placeholder="Enter account holder name"
-              value={formData.accountName}
-              onChange={(e) => setFormData({ ...formData, accountName: e.target.value })}
-              required
+              disabled={!formData.paymentMethod}
             />
           </div>
 

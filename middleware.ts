@@ -23,16 +23,14 @@ export async function middleware(req: NextRequest) {
   const token = req.cookies.get("auth-token")?.value;
 
   if (!token) {
-    const loginUrl = process.env.NEXT_PUBLIC_FOOD_APP_URL as string;
-    return NextResponse.redirect(new URL(loginUrl, req.url));
+    return NextResponse.redirect(new URL("/login", req.url));
   }
 
   try {
     const decoded: any = jwt.decode(token);
 
     if (decoded.exp && decoded.exp * 1000 < Date.now()) {
-      const loginUrl = process.env.NEXT_PUBLIC_TRADER_APP_URL as string;
-      return NextResponse.redirect(new URL(loginUrl, req.url));
+      return NextResponse.redirect(new URL("/login", req.url));
     }
 
     const response = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/me`, {
@@ -47,8 +45,7 @@ export async function middleware(req: NextRequest) {
       const userRole = userData.user?.role || userData.data?.user?.role;
 
       if (userRole !== "TRADER") {
-        const homeUrl = process.env.NEXT_PUBLIC_TRADER_APP_URL as string;
-        return NextResponse.redirect(new URL(homeUrl, req.url));
+        return NextResponse.redirect(new URL("/login", req.url));
       }
 
       if (pathname !== "/agreement") {
@@ -58,19 +55,17 @@ export async function middleware(req: NextRequest) {
         }
       }
     } else {
-      const loginUrl = process.env.NEXT_PUBLIC_TRADER_APP_URL as string;
-      return NextResponse.redirect(new URL(loginUrl, req.url));
+      return NextResponse.redirect(new URL("/login", req.url));
     }
 
     return NextResponse.next();
   } catch (error) {
-    const loginUrl = process.env.NEXT_PUBLIC_TRADER_APP_URL as string;
-    return NextResponse.redirect(new URL(loginUrl, req.url));
+    return NextResponse.redirect(new URL("/login", req.url));
   }
 }
 
 export const config = {
   matcher: [
-    "/((?!agreement|api|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    "/((?!login|agreement|api|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
   ],
 };

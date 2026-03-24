@@ -8,29 +8,17 @@ export const authService = {
   login: async (loginData: ILoginData) => {
     const axiosClient = createAxiosClient();
     const response = await axiosClient.post("/login", loginData);
-    console.log("Login response:", response);
 
     if (response.data.success && response.data.token) {
       if (typeof window !== "undefined") {
         setToken(response.data.token);
-        document.cookie = `auth-token=${response.data.token}; path=/; max-age=86400; secure; samesite=strict`;
 
-        // Handle both old and new response structures
         const user = response.data.user || response.data.data?.user;
-        const userType = response.data.userType || response.data.data?.userType;
-
         if (user) {
-          localStorage.setItem('user', JSON.stringify(user));
+          localStorage.setItem("user", JSON.stringify(user));
           if (user.role) {
-            document.cookie = `user-role=${user.role}; path=/; max-age=86400; secure; samesite=strict`;
+            document.cookie = `user-role=${user.role}; path=/; max-age=86400; samesite=lax`;
           }
-          if (user.restaurantId) {
-            localStorage.setItem('restaurantId', user.restaurantId);
-          }
-        }
-
-        if (userType) {
-          document.cookie = `user-type=${userType}; path=/; max-age=86400; secure; samesite=strict`;
         }
       }
     }

@@ -40,11 +40,9 @@ const removeToken = (): void => {
     const isProduction = process.env.NODE_ENV === "production";
     const secureAttribute = isProduction ? "secure;" : "";
     document.cookie = `auth-token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; ${secureAttribute} samesite=lax`;
-    
     localStorage.removeItem("auth-token");
-    
-    const loginUrl = process.env.NEXT_PUBLIC_TRADER_APP_URL as string;
-    window.location.href = loginUrl;
+    localStorage.removeItem("user");
+    window.location.href = "/login";
   }
 };
 

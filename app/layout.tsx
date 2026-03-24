@@ -19,6 +19,7 @@ export default function RootLayout({
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const pathname = usePathname();
   const isAgreementPage = pathname === "/agreement";
+  const isLoginPage = pathname === "/login";
 
   useEffect(() => {
     // Sync token from localStorage to cookies on app load
@@ -57,7 +58,7 @@ export default function RootLayout({
     return () => window.removeEventListener('resize', checkScreenSize);
   }, []);
 
-  if (isAgreementPage) {
+  if (isAgreementPage || isLoginPage) {
     return (
       <html lang="en">
         <body className={poppins.className}>{children}</body>
