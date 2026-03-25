@@ -5,6 +5,7 @@
 import { useState, useEffect } from "react";
 import { Input } from "@/components/ui/input";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
+import Link from "next/link";
 import { ILoginData } from "@/lib/types";
 import { authService } from "@/app/services/authService";
 import { setToken } from "@/app/hooks/axiosClient";
@@ -235,6 +236,12 @@ function LoginForm() {
               />
               <span className="ml-2 text-xs">Remember me</span>
             </label>
+            <Link
+              href="/forgot-password"
+              className="text-green-600 hover:text-green-700 text-xs"
+            >
+              Forgot password?
+            </Link>
           </div>
 
           <button

@@ -1,5 +1,4 @@
 "use client";
-import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import "./globals.css";
 import { TraderSidebar } from "./_components/trader-sidebar";
@@ -20,6 +19,7 @@ export default function RootLayout({
   const pathname = usePathname();
   const isAgreementPage = pathname === "/agreement";
   const isLoginPage = pathname === "/login";
+  const isForgotPasswordPage = pathname === "/forgot-password";
 
   useEffect(() => {
     // Sync token from localStorage to cookies on app load
@@ -58,7 +58,7 @@ export default function RootLayout({
     return () => window.removeEventListener('resize', checkScreenSize);
   }, []);
 
-  if (isAgreementPage || isLoginPage) {
+  if (isAgreementPage || isLoginPage || isForgotPasswordPage) {
     return (
       <html lang="en">
         <body className={poppins.className}>{children}</body>
@@ -112,16 +112,3 @@ export default function RootLayout({
 
 
 
-
-
-
-// yesterday i was not normal thinking so let came back.
-
-// all users will use this login form "C:\Users\B Sostene\Desktop\Food Bundles\app\food_bundles_fn\src\app(public)\login\page.tsx" then check role and select path user should be linked with this file "C:\Users\B Sostene\Desktop\Food Bundles\app\food_bundles_fn\src\lib\navigations.ts" then after if user is trader " case UserRole.TRADER:
-// return "http://localhost:3001";" should go to this 3001 with pass url token then find a way of loading redirected url in order to take token form url and save in localstorage and in coockies, middleware of another project which is curuza-app will check token after token saving in localstorage and in coockies check token in locol storage first it should save token in cookis so have logic you can use file that running first page.tsx, or layout.tsx or middleware any you want to keep token in coocks and in local storage as it was in food-bundles running on 3000
-
-// C:\Users\B Sostene\Desktop\Food Bundles\app\trader-app\app\page.tsx
-
-// C:\Users\B Sostene\Desktop\Food Bundles\app\trader-app\middleware.ts
-
-// C:\Users\B Sostene\Desktop\Food Bundles\app\trader-app\app\layout.tsx
