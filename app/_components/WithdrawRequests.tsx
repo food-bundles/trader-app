@@ -5,10 +5,9 @@ import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { traderService, type WithdrawalRequest } from "@/app/services/traderService";
-import { Skeleton } from "@/components/ui/skeleton";
 import { formatDateTime } from "@/lib/reusableFunctions";
-import { ArrowDownRight, X, Loader2 } from "lucide-react";
 import { toast } from "sonner";
+import { Loader2, X } from "lucide-react";
 
 export function WithdrawRequests() {
   const [requests, setRequests] = useState<WithdrawalRequest[]>([]);
@@ -36,8 +35,8 @@ export function WithdrawRequests() {
   const getStatusColor = (status: string) => {
     switch (status) {
       case "COMPLETED": return "text-green-600 bg-green-50";
+      case "APPROVED": return "text-blue-600 bg-blue-50";
       case "PENDING": return "text-yellow-600 bg-yellow-50";
-      case "FAILED": return "text-red-600 bg-red-50";
       default: return "text-gray-600 bg-gray-50";
     }
   };
@@ -90,33 +89,28 @@ export function WithdrawRequests() {
         {requests.length > 0 ? (
           <div className="space-y-3">
             {requests.map((req) => (
-              <div key={req.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50">
-                <div className="flex items-start gap-3">
-                  <div className="p-2 rounded-full bg-orange-100">
-                    <ArrowDownRight className="h-4 w-4 text-orange-600" />
-                  </div>
+              <div key={req.id} className="relative p-4 border rounded-lg hover:bg-gray-50">
+                <span className={`absolute top-2 right-2 px-2 py-1 text-xs rounded-full ${getStatusColor(req.status)}`}>
+                  {req.status}
+                </span>
+                {req.status === "PENDING" && (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => handleCancel(req.id)}
+                    disabled={cancellingId === req.id}
+                    className="absolute top-6 right-16 h-8 w-8 p-0 text-red-600 hover:text-red-700 hover:bg-red-50"
+                  >
+                    {cancellingId === req.id ? <Loader2 className="h-4 w-4 animate-spin" /> : <X className="h-4 w-4" />}
+                  </Button>
+                )}
+                <div className="flex items-start gap-3 pr-24">
                   <div>
                     <p className="text-sm font-medium">{Math.abs(req.amount).toLocaleString()} RWF</p>
                     <p className="text-xs text-gray-500">{req.withdrawType} • {req.paymentMethod}</p>
                     <p className="text-xs text-gray-500">{req.accountNumber} - {req.accountName}</p>
                     <p className="text-xs text-gray-400">{formatDateTime(req.createdAt)}</p>
                   </div>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className={`px-2 py-1 text-xs rounded-full ${getStatusColor(req.status)}`}>
-                    {req.status}
-                  </span>
-                  {req.status === "PENDING" && (
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => handleCancel(req.id)}
-                      disabled={cancellingId === req.id}
-                      className="h-8 w-8 p-0 text-red-600 hover:text-red-700 hover:bg-red-50"
-                    >
-                      {cancellingId === req.id ? <Loader2 className="h-4 w-4 animate-spin" /> : <X className="h-4 w-4" />}
-                    </Button>
-                  )}
                 </div>
               </div>
             ))}

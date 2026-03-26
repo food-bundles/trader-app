@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import AgreementCheckbox from "./_components/AgreementCheckbox";
 import { useRouter } from "next/navigation";
+import createAxiosClient from "@/app/hooks/axiosClient";
 
 export default function TraderAgreementPage() {
   const router = useRouter();
@@ -10,10 +11,20 @@ export default function TraderAgreementPage() {
 
   useEffect(() => {
     setIsClient(true);
-    const accepted = localStorage.getItem("traderAgreementAccepted") === "true";
-    if (accepted) {
-      router.push("/");
-    }
+    const checkAgreement = async () => {
+      try {
+        const axiosClient = createAxiosClient();
+        const res = await axiosClient.get("/traders/agreement/status");
+        if (res.data?.data?.agreed) {
+          // Sync to cookie so middleware knows
+          document.cookie = "traderAgreementAccepted=true; path=/; max-age=31536000";
+          router.push("/");
+        }
+      } catch {
+        // Not authenticated or error — stay on page
+      }
+    };
+    checkAgreement();
   }, [router]);
 
   if (!isClient) {

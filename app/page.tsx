@@ -6,8 +6,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
   Wallet,
-  CreditCard,
-  Ticket,
   Plus,
   ArrowUpRight,
   ArrowDownRight,
@@ -179,36 +177,7 @@ export default function TraderDashboardPage() {
           <Skeleton className="h-4 w-64" />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
-          {[...Array(6)].map((_, i) => {
-            const cardColors = [
-              "bg-green-50",
-              "bg-blue-50",
-              "bg-purple-50",
-              "bg-orange-50",
-              "bg-green-50",
-              "bg-yellow-50",
-            ];
-            return (
-              <div
-                key={i}
-                className={`p-4 rounded-lg border ${cardColors[i]} transition-all duration-200`}
-              >
-                <div className="flex items-center justify-between mb-2">
-                  <Skeleton className="h-5 w-5 rounded" />
-                  <div className="flex items-center gap-1">
-                    <Skeleton className="h-3 w-3 rounded" />
-                    <Skeleton className="h-3 w-8" />
-                  </div>
-                </div>
-                <div className="space-y-1">
-                  <Skeleton className="h-3 w-24" />
-                  <Skeleton className="h-4 w-16" />
-                </div>
-              </div>
-            );
-          })}
-        </div>
+  
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
           <Card className="lg:col-span-2">
@@ -283,30 +252,6 @@ export default function TraderDashboardPage() {
     );
   }
 
-  const stats = [
-    {
-      title: "Balance deposted in FB",
-      value: `${wallet?.totalDeposited.toLocaleString()} RWF`,
-      icon: Wallet,
-      color: "text-green-600",
-      bgColor: "bg-green-100",
-    },
-    {
-      title: "Total Vouchers Approved",
-      value: wallet?.totalVouchersCount || 0,
-      icon: Ticket,
-      color: "text-blue-600",
-      bgColor: "bg-blue-100",
-    },
-    {
-      title: "Commission Earned",
-      value: `${(wallet?.commissionEarned || 0).toLocaleString()} RWF`,
-      icon: CreditCard,
-      color: "text-purple-600",
-      bgColor: "bg-purple-100",
-    },
-  ];
-
   return (
     <>
       <Suspense fallback={null}>
@@ -336,47 +281,6 @@ export default function TraderDashboardPage() {
         )}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
-        {stats.map((stat, index) => {
-          const cardColors = [
-            {
-              bg: "bg-green-50",
-              text: "text-green-600",
-              percent: "text-green-600",
-            },
-            {
-              bg: "bg-blue-50",
-              text: "text-blue-600",
-              percent: "text-blue-600",
-            },
-            {
-              bg: "bg-yellow-50",
-              text: "text-yellow-600",
-              percent: "text-yellow-600",
-            },
-          ];
-          const colors = cardColors[index % cardColors.length];
-
-          return (
-            <div
-              key={index}
-              className={`p-4 rounded-lg border ${colors.bg} transition-all duration-200 hover:shadow-md`}
-            >
-              <div className="flex items-center justify-between mb-2">
-                <stat.icon className={`w-5 h-5 ${colors.text}`} />
-              </div>
-              <div className="space-y-1">
-                <p className="text-xs text-gray-600 font-medium">
-                  {stat.title}
-                </p>
-                <p className={`text-sm font-bold ${colors.text}`}>
-                  {stat.value}
-                </p>
-              </div>
-            </div>
-          );
-        })}
-      </div>
 
       {/* Wallet Management Section */}
       {!wallet ? (

@@ -12,10 +12,14 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useState } from "react";
 import { ApproveLoanModal } from "./ApproveLoanModal";
+import { ViewVoucherModal } from "./ViewVoucherModal";
 import { LoanApplication } from "@/app/services/traderService";
 
 const ActionsCell = ({ loan }: { loan: LoanApplication }) => {
   const [showApproveModal, setShowApproveModal] = useState(false);
+  const [showVoucherModal, setShowVoucherModal] = useState(false);
+  const canApprove = loan.status === "ACCEPTED";
+  const canView = loan.status !== "ACCEPTED" && loan.status !== "PENDING";
 
   return (
     <>
@@ -26,12 +30,20 @@ const ActionsCell = ({ loan }: { loan: LoanApplication }) => {
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
-          {loan.status === "PENDING" || loan.status === "ACCEPTED" && (
-            <DropdownMenuItem onClick={() => setShowApproveModal(true)}>
-              <CheckCircle className="mr-2 h-4 w-4" />
-              Approve Loan
-            </DropdownMenuItem>
-          )}
+          <DropdownMenuItem
+            onClick={() => canApprove && setShowApproveModal(true)}
+            disabled={!canApprove}
+          >
+            <CheckCircle className="mr-2 h-4 w-4" />
+            Approve
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            disabled={!canView}
+            onClick={() => canView && setShowVoucherModal(true)}
+          >
+            <Eye className="mr-2 h-4 w-4" />
+            View
+          </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
 
@@ -43,6 +55,11 @@ const ActionsCell = ({ loan }: { loan: LoanApplication }) => {
           setShowApproveModal(false);
           window.location.reload();
         }}
+      />
+      <ViewVoucherModal
+        isOpen={showVoucherModal}
+        onClose={() => setShowVoucherModal(false)}
+        loan={loan}
       />
     </>
   );

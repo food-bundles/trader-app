@@ -49,8 +49,19 @@ export async function middleware(req: NextRequest) {
       }
 
       if (pathname !== "/agreement") {
-        const agreementAccepted = req.cookies.get("traderAgreementAccepted")?.value === "true";
-        if (!agreementAccepted) {
+        // Check backend for agreement status (source of truth)
+        const agreementRes = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/traders/agreement/status`, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+        });
+        if (agreementRes.ok) {
+          const agreementData = await agreementRes.json();
+          if (!agreementData?.data?.agreed) {
+            return NextResponse.redirect(new URL("/agreement", req.url));
+          }
+        } else {
           return NextResponse.redirect(new URL("/agreement", req.url));
         }
       }

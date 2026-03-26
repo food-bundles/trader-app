@@ -175,7 +175,7 @@ export function TraderSidebar({ isOpen, onClose }: TraderSidebarProps) {
                       <button
                         onClick={() => toggleExpanded(index)}
                         className={cn(
-                          "w-full flex items-center px-3 py-2 rounded-md text-xs transition-colors whitespace-nowrap justify-between",
+                          "w-full flex items-center px-3 py-2 rounded-md text-sm transition-colors whitespace-nowrap justify-between",
                           isActive && !hasActiveSub
                             ? "bg-green-500 hover:bg-green-600 text-white"
                             : "text-green-200 hover:bg-green-700 hover:text-white",
@@ -208,7 +208,7 @@ export function TraderSidebar({ isOpen, onClose }: TraderSidebarProps) {
                                   href={subItem.href}
                                   onClick={() => onClose()}
                                   className={cn(
-                                    "flex items-center px-2 md:px-3 py-2 rounded text-xs transition-colors whitespace-nowrap",
+                                    "flex items-center px-2 md:px-3 py-2 rounded text-sm transition-colors whitespace-nowrap",
                                     isSubActive
                                       ? "bg-green-600 text-white"
                                       : "text-green-200 hover:bg-green-600 hover:text-white",
@@ -230,7 +230,7 @@ export function TraderSidebar({ isOpen, onClose }: TraderSidebarProps) {
                       href={item.href}
                       onClick={() => onClose()}
                       className={cn(
-                        "flex items-center px-2 md:px-3 py-2 text-xs transition-colors whitespace-nowrap rounded-md",
+                        "flex items-center px-2 md:px-3 py-2 text-sm transition-colors whitespace-nowrap rounded-md",
                         isActive
                           ? "bg-green-700 hover:bg-green-700 text-green-200"
                           : "text-green-200 hover:bg-green-700 hover:text-white",
@@ -253,11 +253,11 @@ export function TraderSidebar({ isOpen, onClose }: TraderSidebarProps) {
             <li className="relative">
               <button
                 onClick={handleUserDropdownToggle}
-                className="w-full flex items-center px-3 py-2 rounded-md text-xs transition-colors whitespace-nowrap text-green-200 hover:bg-green-700 hover:text-white"
+                className="w-full flex items-center px-3 py-2 rounded-md text-sm transition-colors whitespace-nowrap text-green-200 hover:bg-green-700 hover:text-white"
               >
                 <User className="mr-3 h-5 w-5 text-green-500" />
                 <div className="flex-1 text-left mr-2">
-                  <div className="text-xs">My Account</div>
+                  <div className="text-sm">My Account</div>
                 </div>
                 <ChevronDown
                   className={cn(
