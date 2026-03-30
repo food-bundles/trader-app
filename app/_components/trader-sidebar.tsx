@@ -141,7 +141,7 @@ export function TraderSidebar({ isOpen, onClose }: TraderSidebarProps) {
         style={{ backgroundColor: "transparent" }}
       >
         {/* Logo */}
-        <div className="p-3 md:p-4 flex items-center justify-between shrink-0 relative z-10 bg-green-900 backdrop-blur-sm">
+        <div className="p-3 md:p-4 flex items-center justify-between shrink-0 relative z-10 bg-green-900 backdrop-blur-sm ">
           <Link href="/">
             <div className="flex items-center gap-2">
               <OptimizedImage
