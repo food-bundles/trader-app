@@ -1,29 +1,41 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { traderService, LoanApplication } from "@/app/services/traderService";
+import { Input } from "@/components/ui/input";
+import { traderService, LoanSession } from "@/app/services/traderService";
 import {toast } from "sonner";
 
 interface ApproveLoanModalProps {
   isOpen: boolean;
   onClose: () => void;
-  loan: LoanApplication;
+  loan: LoanSession;
   onSuccess: () => void;
 }
 
 export function ApproveLoanModal({ isOpen, onClose, loan, onSuccess }: ApproveLoanModalProps) {
   const [loading, setLoading] = useState(false);
+  const [approvalPercentage, setApprovalPercentage] = useState("100");
+  const [repaymentDays, setRepaymentDays] = useState("30");
+
+  // Pre-fill with the defaults the admin set when accepting the loan (editable).
+  useEffect(() => {
+    if (isOpen) {
+      setApprovalPercentage(String(loan.approvalPercentage ?? 100));
+      setRepaymentDays(String(loan.repaymentDays ?? 30));
+    }
+  }, [isOpen, loan?.id]);
 
   const handleSubmit = async () => {
     setLoading(true);
     try {
+      const pct = parseFloat(approvalPercentage) || 100;
       const response = await traderService.approveLoan(loan.id, {
-        approvedAmount: loan.requestedAmount,
-        repaymentDays: loan.repaymentDays,
-        voucherType: "DISCOUNT_100",
+        approvalPercentage: Math.min(100, Math.max(1, pct)),
+        approvedAmount: Math.round((loan.requestedAmount * pct) / 100),
+        repaymentDays: parseInt(repaymentDays) || 30,
         notes: "",
       });
 
@@ -42,33 +54,61 @@ export function ApproveLoanModal({ isOpen, onClose, loan, onSuccess }: ApproveLo
     }
   };
 
+  const approvedAmount = Math.round((loan.requestedAmount * (parseFloat(approvalPercentage) || 100)) / 100);
+
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Approve Loan</DialogTitle>
+          <DialogTitle>Approve Loan: {loan.restaurant?.name}</DialogTitle>
         </DialogHeader>
-        
-        <div className="py-4">
+
+        <div className="py-4 space-y-4">
           <p className="text-sm text-gray-700">
-            You are going to approve loan of {loan.requestedAmount?.toLocaleString()} RWF and your balance will be decreased.
+            You are going to approve loan of {approvedAmount.toLocaleString()} RWF and your balance will be decreased.
           </p>
+
+          <div className="bg-gray-50 rounded-lg p-3 text-sm space-y-1">
+            <div className="flex justify-between">
+              <span className="text-gray-500">RRN</span>
+              <span className="font-mono text-xs">{loan.rrn}</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-gray-500">Requested</span>
+              <span className="font-medium">{loan.requestedAmount.toLocaleString()} RWF</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-gray-500">Approved ({approvalPercentage || 100}%)</span>
+              <span className="font-medium text-green-700">{approvedAmount.toLocaleString()} RWF</span>
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium mb-1">Approval %</label>
+            <Input
+              type="number"
+              min="1"
+              max="100"
+              value={approvalPercentage}
+              onChange={(e) => setApprovalPercentage(e.target.value)}
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium mb-1">Repayment Days</label>
+            <Input
+              type="number"
+              value={repaymentDays}
+              onChange={(e) => setRepaymentDays(e.target.value)}
+            />
+          </div>
         </div>
 
         <div className="flex gap-3">
-          <Button
-            variant="outline"
-            onClick={onClose}
-            disabled={loading}
-            className="flex-1"
-          >
+          <Button variant="outline" onClick={onClose} disabled={loading} className="flex-1">
             Cancel
           </Button>
-          <Button
-            onClick={handleSubmit}
-            disabled={loading}
-            className="flex-1 bg-green-600 hover:bg-green-700"
-          >
+          <Button onClick={handleSubmit} disabled={loading || !approvalPercentage} className="flex-1 bg-green-600 hover:bg-green-700">
             {loading ? "Approving..." : "Approve"}
           </Button>
         </div>

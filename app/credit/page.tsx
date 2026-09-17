@@ -3,11 +3,11 @@
 import { useState, useEffect } from "react";
 import { DataTable } from "@/components/data-table";
 import { loanColumns } from "./_components/loan-columns";
-import { traderService, type LoanApplication } from "@/app/services/traderService";
+import { traderService, type LoanSession } from "@/app/services/traderService";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export default function LoansPage() {
-  const [loans, setLoans] = useState<LoanApplication[]>([]);
+  const [loans, setLoans] = useState<LoanSession[]>([]);
   const [loading, setLoading] = useState(true);
 
   const fetchLoans = async () => {
