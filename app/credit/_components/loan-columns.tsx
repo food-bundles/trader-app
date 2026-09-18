@@ -3,7 +3,7 @@
 import { ColumnDef } from "@tanstack/react-table";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { MoreHorizontal, Eye, CheckCircle } from "lucide-react";
+import { MoreHorizontal, Eye, CheckCircle, Lock, Unlock } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,13 +13,13 @@ import {
 import { useState } from "react";
 import { ApproveLoanModal } from "./ApproveLoanModal";
 import { ViewVoucherModal } from "./ViewVoucherModal";
-import { LoanApplication } from "@/app/services/traderService";
+import { LoanSession } from "@/app/services/traderService";
 
-const ActionsCell = ({ loan }: { loan: LoanApplication }) => {
+const ActionsCell = ({ loan }: { loan: LoanSession }) => {
   const [showApproveModal, setShowApproveModal] = useState(false);
   const [showVoucherModal, setShowVoucherModal] = useState(false);
   const canApprove = loan.status === "ACCEPTED";
-  const canView = loan.status !== "ACCEPTED" && loan.status !== "PENDING";
+  const canView = loan.status !== "ACCEPTED" && loan.status !== "REQUESTED";
 
   return (
     <>
@@ -65,12 +65,30 @@ const ActionsCell = ({ loan }: { loan: LoanApplication }) => {
   );
 };
 
-export const loanColumns: ColumnDef<LoanApplication>[] = [
+const statusColor = (status: string) => {
+  switch (status) {
+    case "REQUESTED":
+      return "bg-yellow-100 text-yellow-800";
+    case "ACCEPTED":
+      return "bg-blue-100 text-blue-800";
+    case "APPROVED_LOCKED":
+      return "bg-violet-100 text-violet-800";
+    case "ACTIVE":
+    case "PARTIALLY_USED":
+      return "bg-green-100 text-green-800";
+    case "REJECTED":
+      return "bg-red-100 text-red-800";
+    default:
+      return "bg-gray-100 text-gray-800";
+  }
+};
+
+export const loanColumns: ColumnDef<LoanSession>[] = [
   {
-    accessorKey: "#",
+    id: "index",
     header: "#",
     cell: ({ row }) => {
-      return <span className="text-xs   text-gray-900">{row.index + 1}</span>;
+      return <span className="text-xs text-gray-900">{row.index + 1}</span>;
     },
   },
   {
@@ -87,53 +105,80 @@ export const loanColumns: ColumnDef<LoanApplication>[] = [
     },
   },
   {
-    accessorKey: "approvedAmount",
-    header: "Requested Amount",
+    accessorKey: "rrn",
+    header: "RRN",
     cell: ({ row }) => {
-      const amount = row.getValue("approvedAmount") as number;
-      return <span className="font-medium">{amount.toLocaleString()} RWF</span>;
-    },
-  },
-  {
-    accessorKey: "purpose",
-    header: "Purpose",
-    cell: ({ row }) => {
-      const purpose = row.getValue("purpose") as string;
+      const rrn = row.original.rrn;
       return (
-        <div className="max-w-xs truncate" title={purpose}>
-          {purpose}
-        </div>
+        <span className="font-mono text-xs bg-gray-100 px-2 py-0.5 rounded">
+          {rrn}
+        </span>
       );
     },
   },
   {
-    accessorKey: "repaymentDays",
-    header: "Repayment Days",
+    accessorKey: "requestedAmount",
+    header: "Requested Amount",
     cell: ({ row }) => {
-      const days = row.getValue("repaymentDays") as number;
-      return <span>{days} days</span>;
+      const amount = row.original.requestedAmount;
+      return <span className="font-medium">{amount.toLocaleString()} RWF</span>;
+    },
+  },
+  {
+    accessorKey: "approvedAmount",
+    header: "Approved Amount",
+    cell: ({ row }) => {
+      const amount = row.original.approvedAmount;
+      if (!amount) return <span className="text-xs text-gray-400">—</span>;
+      return (
+        <span className="font-medium text-green-700">
+          {amount.toLocaleString()} RWF
+        </span>
+      );
+    },
+  },
+  {
+    accessorKey: "card.pan",
+    header: "Card (PAN)",
+    cell: ({ row }) => {
+      const pan = row.original.card?.pan;
+      if (!pan) return <span className="text-xs text-gray-400">—</span>;
+      return (
+        <span className="font-mono text-xs text-gray-500">
+          {pan.replace(/(.{4})/g, "$1 ").trim()}
+        </span>
+      );
     },
   },
   {
     accessorKey: "status",
     header: "Status",
     cell: ({ row }) => {
-      const status = row.getValue("status") as string;
-      const getStatusColor = (status: string) => {
-        switch (status) {
-          case "PENDING":
-            return "bg-yellow-100 text-yellow-800";
-          case "APPROVED":
-            return "bg-green-100 text-green-800";
-          case "REJECTED":
-            return "bg-red-100 text-red-800";
-          default:
-            return "bg-gray-100 text-gray-800";
-        }
-      };
-
-      return <Badge className={getStatusColor(status)}>{status}</Badge>;
+      const status = row.original.status;
+      return <Badge className={statusColor(status)}>{status}</Badge>;
     },
+  },
+  {
+    accessorKey: "requestedAt",
+    header: "Date",
+    cell: ({ row }) => {
+      const date = row.original.requestedAt;
+      return (
+        <span className="text-xs text-gray-500">
+          {date ? new Date(date).toLocaleDateString() : "—"}
+        </span>
+      );
+    },
+  },
+  {
+    id: "lock",
+    header: "Lock",
+    cell: ({ row }) =>
+      row.original.unlockStatus === "UNLOCKED" ? (
+        <Unlock className="w-4 h-4 text-green-500" />
+      ) : (
+        <Lock className="w-4 h-4 text-gray-300" />
+      ),
   },
   {
     id: "actions",

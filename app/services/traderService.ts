@@ -51,6 +51,35 @@ export interface LoanApplication {
   vouchers: any[];
 }
 
+// New PAN-based loan session (voucher card) — used by the trader inbox
+export interface LoanSession {
+  id: string;
+  rrn: string;
+  restaurantId: string;
+  requestedAmount: number;
+  approvedAmount?: number;
+  approvalPercentage?: number;
+  unlockFee?: number;
+  unlockFeePercentage?: number;
+  unlockStatus: string;
+  amountUsed: number;
+  outstandingAmount: number;
+  status: string;
+  purpose?: string;
+  notes?: string;
+  repaymentDays?: number;
+  dueDate?: string;
+  requestedAt: string;
+  approvedAt?: string;
+  restaurant: {
+    id: string;
+    name: string;
+    email: string;
+    phone?: string;
+  };
+  card?: { id: string; pan: string };
+}
+
 export interface Voucher {
   id: string;
   voucherCode: string;
@@ -226,26 +255,29 @@ export const traderService = {
     return response.data;
   },
 
-  // Loan Management
+  // Loan Management (new PAN-based loan session inbox)
   getLoans: async (params?: {
     status?: string;
     restaurantId?: string;
     page?: number;
     limit?: number;
-  }): Promise<{ success: boolean; data: LoanApplication[] }> => {
+  }): Promise<{ success: boolean; data: LoanSession[] }> => {
     const axiosClient = createAxiosClient();
-    const response = await axiosClient.get("/traders/loans", { params });
-    return response.data;
+    const response = await axiosClient.get("/vouchers/sessions/trader/inbox", { params });
+    return {
+      success: response.data.success,
+      data: response.data.data || response.data,
+    };
   },
 
-  approveLoan: async (loanId: string, data: {
-    approvedAmount: number;
-    repaymentDays: number;
-    voucherType: string;
+  approveLoan: async (sessionId: string, data: {
+    approvalPercentage?: number;
+    approvedAmount?: number;
+    repaymentDays?: number;
     notes?: string;
   }) => {
     const axiosClient = createAxiosClient();
-    const response = await axiosClient.post(`/traders/loans/${loanId}/approve`, data);
+    const response = await axiosClient.post(`/vouchers/sessions/${sessionId}/trader-approve`, data);
     return response.data;
   },
 

@@ -110,7 +110,7 @@ export function DelegationSettings({ commission }: { commission: number }) {
 
   return (
     <>
-      <Card className="p-4 h-35 w-full sm:w-64">
+      <Card className="p-4 min-h-35 w-full sm:w-64">
         <div className="flex flex-col items-start space-y-3">
           <div className="flex items-center w-full  gap-2 pb-2 border-b border-gray-200">
             <div className="p-3 bg-green-50 rounded-full">
@@ -122,6 +122,8 @@ export function DelegationSettings({ commission }: { commission: number }) {
             <p className="text-xs text-gray-600">
               {isActive
                 ? "FB trading on your behalf"
+                : isPending
+                  ? "Step 1 complete - waiting for admin approval"
                 : "Allow FB to approve Credits"}
             </p>
             <Switch
@@ -130,6 +132,12 @@ export function DelegationSettings({ commission }: { commission: number }) {
               disabled={isProcessing || isPending || isLoading}
             />
           </div>
+          {isPending && (
+            <p className="text-xs leading-relaxed text-yellow-700 bg-yellow-50 border border-yellow-200 rounded p-2 w-full">
+              Your delegation request has been submitted. Please wait for admin
+              approval, or contact support if you need assistance.
+            </p>
+          )}
           {delegationStatus === "APPROVED" && (
             <Button
               onClick={() => setShowAcceptModal(true)}
