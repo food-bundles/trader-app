@@ -61,14 +61,14 @@ export default function RootLayout({
   if (isAgreementPage || isLoginPage || isForgotPasswordPage) {
     return (
       <html lang="en">
-        <body className={poppins.className}>{children}</body>
+        <body className={poppins.className} suppressHydrationWarning>{children}</body>
       </html>
     );
   }
 
   return (
     <html lang="en">
-      <body className={poppins.className}>
+      <body className={poppins.className} suppressHydrationWarning>
         <NotificationProvider>
           <ImageKitProvider>
             <div className="flex h-screen bg-white">
