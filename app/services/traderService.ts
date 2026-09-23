@@ -255,6 +255,14 @@ export const traderService = {
     return response.data;
   },
 
+  verifyTopUp: async (transactionId: string) => {
+    const axiosClient = createAxiosClient();
+    const response = await axiosClient.get(
+      `/wallets/verify-topup/${transactionId}`,
+    );
+    return response.data;
+  },
+
   // Loan Management (new PAN-based loan session inbox)
   getLoans: async (params?: {
     status?: string;

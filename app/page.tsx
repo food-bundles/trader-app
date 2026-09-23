@@ -10,8 +10,6 @@ import {
   ArrowUpRight,
   ArrowDownRight,
   CircleCheckBig,
-  DollarSign,
-  TrendingUp,
 } from "lucide-react";
 import {
   traderService,
@@ -28,29 +26,87 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { setToken } from "./hooks/axiosClient";
+import Image from "next/image";
+
+const FOOD_BUNDLES_LOGO =
+  "https://res.cloudinary.com/dzxyelclu/image/upload/v1760111270/Food_bundle_logo_cfsnsw.png";
 
 function TokenHandler() {
   const searchParams = useSearchParams();
 
   useEffect(() => {
-    const token = searchParams.get('token');
+    const token = searchParams.get("token");
     if (token) {
-      const isProduction = process.env.NODE_ENV === "production";
-      const secureAttribute = isProduction ? "secure;" : "";
-      document.cookie = `auth-token=${encodeURIComponent(
-        token
-      )}; path=/; max-age=86400; ${secureAttribute} samesite=lax`;
-      
+      const secureAttribute = process.env.NODE_ENV === "production" ? "secure;" : "";
+      document.cookie = `auth-token=${encodeURIComponent(token)}; path=/; max-age=86400; ${secureAttribute} samesite=lax`;
       localStorage.setItem("auth-token", token);
       setToken(token);
-      
       const url = new URL(window.location.href);
-      url.searchParams.delete('token');
-      window.history.replaceState({}, '', url.toString());
+      url.searchParams.delete("token");
+      window.history.replaceState({}, "", url.toString());
     }
   }, [searchParams]);
 
   return null;
+}
+
+function TraderWalletCard({
+  wallet,
+  onTopUp,
+  onWithdraw,
+}: {
+  wallet: TraderWallet;
+  onTopUp: () => void;
+  onWithdraw: () => void;
+}) {
+  const holderName = wallet.trader?.username || wallet.trader?.email || "Trader Account";
+
+  return (
+    <div className="space-y-4">
+      <div className="relative min-h-[258px] w-full overflow-hidden rounded-[26px] bg-gradient-to-br from-emerald-600 via-emerald-800 to-green-950 p-6 text-white shadow-2xl sm:p-8">
+        <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-white/10" />
+        <div className="absolute -bottom-28 right-16 h-72 w-72 rounded-full border border-white/10" />
+        <div className="absolute -bottom-24 -left-20 h-52 w-52 rounded-full bg-white/5" />
+        <div className="relative flex items-start justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <Image src={FOOD_BUNDLES_LOGO} alt="Food Bundles Logo" width={38} height={38} className="rounded-full bg-white object-cover" crossOrigin="anonymous" />
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.24em]">Food Bundles</p>
+              <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-white/60">Trader Wallet</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2 text-white/70">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" className="h-6 w-6 rotate-180">
+              <path d="M6 8.32a7.43 7.43 0 0 1 0 7.36" /><path d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58" /><path d="M12.91 4.1a15.91 15.91 0 0 1 0 15.8" /><path d="M16.37 2a20.16 20.16 0 0 1 0 20" />
+            </svg>
+            <div className="grid h-9 w-12 grid-cols-2 gap-px rounded bg-yellow-300/90 p-1">
+              {[...Array(4)].map((_, index) => <div key={index} className="rounded-sm bg-yellow-600/50" />)}
+            </div>
+          </div>
+        </div>
+        <div className="relative mt-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="text-[10px] uppercase tracking-[0.2em] text-white/60">Available Balance</p>
+            <p className="mt-2 font-mono text-3xl font-bold tracking-wide sm:text-4xl">{wallet.availableBalance.toLocaleString()}<span className="ml-2 text-base font-normal text-white/65">{wallet.currency}</span></p>
+          </div>
+          <div className="grid grid-cols-2 gap-x-8 gap-y-3 text-right sm:grid-cols-3">
+            <div><p className="text-[9px] uppercase tracking-wider text-white/55">Current</p><p className="mt-1 text-sm font-semibold">{wallet.balance.toLocaleString()} {wallet.currency}</p></div>
+            <div><p className="text-[9px] uppercase tracking-wider text-white/55">Deposited</p><p className="mt-1 text-sm font-semibold">{wallet.totalDeposited.toLocaleString()} {wallet.currency}</p></div>
+            <div><p className="text-[9px] uppercase tracking-wider text-white/55">Transactions</p><p className="mt-1 text-sm font-semibold">{wallet._count?.transactions || 0}</p></div>
+          </div>
+        </div>
+        <div className="relative mt-7 flex items-end justify-between border-t border-white/15 pt-4">
+          <div><p className="text-[9px] uppercase tracking-wider text-white/55">Account Holder</p><p className="mt-1 max-w-[260px] truncate text-sm font-semibold">{holderName}</p></div>
+          <div className="text-right"><p className="text-[9px] uppercase tracking-wider text-white/55">Commission Rate</p><p className="mt-1 text-sm font-semibold">{wallet.commission || 0}%</p></div>
+          <span className={`rounded-full px-3 py-1 text-[10px] font-semibold ${wallet.isActive ? "bg-green-300/20 text-green-100" : "bg-red-300/20 text-red-100"}`}>{wallet.isActive ? "Active" : "Inactive"}</span>
+        </div>
+      </div>
+      <div className="flex gap-3">
+        <Button onClick={onTopUp} className="flex-1 bg-green-600 hover:bg-green-700"><Plus className="mr-2 h-4 w-4" />Top Up Wallet</Button>
+        <Button variant="outline" className="flex-1" onClick={onWithdraw}><ArrowDownRight className="mr-2 h-4 w-4" />Withdraw</Button>
+      </div>
+    </div>
+  );
 }
 
 export default function TraderDashboardPage() {
@@ -176,76 +232,31 @@ export default function TraderDashboardPage() {
           <Skeleton className="h-6 w-48 mb-2" />
           <Skeleton className="h-4 w-64" />
         </div>
-
-  
-
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
           <Card className="lg:col-span-2">
-            <CardHeader>
-              <Skeleton className="h-5 w-32" />
-            </CardHeader>
+            <CardHeader><Skeleton className="h-5 w-32" /></CardHeader>
             <CardContent>
-              <div className="bg-linear-to-r rounded-lg p-6">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <Skeleton className="h-4 w-24 mb-2" />
-                    <Skeleton className="h-8 w-32 " />
-                  </div>
-                  <div className="text-right">
-                    <Skeleton className="h-4 w-16 mb-2" />
-                    <Skeleton className="h-6 w-20 " />
-                  </div>
-                </div>
-              </div>
+              <Skeleton className="h-56 w-full rounded-xl" />
             </CardContent>
           </Card>
-
           <Card>
-            <CardHeader>
-              <Skeleton className="h-5 w-24" />
-            </CardHeader>
+            <CardHeader><Skeleton className="h-5 w-24" /></CardHeader>
             <CardContent className="space-y-4">
-              {[...Array(3)].map((_, i) => (
-                <div
-                  key={i}
-                  className="flex items-center justify-between p-3 bg-gray-50 rounded-lg"
-                >
-                  <div className="flex items-center gap-2">
-                    <Skeleton className="h-4 w-4 rounded" />
-                    <Skeleton className="h-4 w-20" />
-                  </div>
+              {[...Array(3)].map((_, index) => (
+                <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                  <Skeleton className="h-4 w-24" />
                   <Skeleton className="h-4 w-16" />
                 </div>
               ))}
             </CardContent>
           </Card>
         </div>
-
         <Card>
-          <CardHeader>
-            <Skeleton className="h-5 w-32" />
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-3">
-              {[...Array(3)].map((_, i) => (
-                <div
-                  key={i}
-                  className="flex items-center justify-between p-4 border rounded-lg"
-                >
-                  <div className="flex items-center gap-3">
-                    <Skeleton className="h-8 w-8 rounded-full" />
-                    <div>
-                      <Skeleton className="h-4 w-32 mb-1" />
-                      <Skeleton className="h-3 w-20" />
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <Skeleton className="h-4 w-20 mb-1" />
-                    <Skeleton className="h-3 w-16" />
-                  </div>
-                </div>
-              ))}
-            </div>
+          <CardHeader><Skeleton className="h-5 w-32" /></CardHeader>
+          <CardContent className="space-y-3">
+            {[...Array(3)].map((_, index) => (
+              <Skeleton key={index} className="h-16 w-full rounded-lg" />
+            ))}
           </CardContent>
         </Card>
       </div>
@@ -281,7 +292,6 @@ export default function TraderDashboardPage() {
         )}
       </div>
 
-
       {/* Wallet Management Section */}
       {!wallet ? (
         <Card className="mb-4">
@@ -308,88 +318,12 @@ export default function TraderDashboardPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-4">
           {/* Wallet Balance Card */}
           <Card className="lg:col-span-2">
-            <CardContent>
-              <div className="space-y-4">
-                <div className="bg-gray-100 rounded-lg px-6 pt-2 pb-6 text-gray-900">
-                  <div className="flex items-center justify-between mb-2 pt-2">
-                    <div className="flex flex-col">
-                      <span className=" text-xs mt-1 text-gray-600">
-                        {" "}
-                        Food Store
-                      </span>
-                      <span className="text-xs mt-1 text-gray-600">
-                        {wallet._count?.transactions || 0} Transactions
-                      </span>
-                    </div>
-                    <div
-                      className={`px-3 py-1 rounded-full text-xs font-semibold ${
-                        wallet.isActive
-                          ? "bg-green-500/20 text-green-600"
-                          : "bg-red-500/20 text-red-600"
-                      }`}
-                    >
-                      {wallet.isActive ? "Active" : "Inactive"}
-                    </div>
-                  </div>
-                  <div className="grid grid-cols-3 gap-4 pt-4 border-t border-gray-400">
-                    <div className="flex flex-col items-center">
-                      <div className="mb-2 flex flex-col items-center">
-                        <div className="bg-gray-500/20 p-2 rounded-lg mb-1">
-                          <DollarSign className="h-5 w-5 text-gray-600" />
-                        </div>
-                        <p className="text-gray-700 text-xs text-center">Total Deposited</p>
-                      </div>
-                      <p className="text-lg font-bold">
-                        {wallet.totalDeposited.toLocaleString()}{" "}
-                        {wallet.currency}
-                      </p>
-                    </div>
-                    <div className="flex flex-col items-center">
-                      <div className="mb-2 flex flex-col items-center">
-                        <div className="bg-green-500/20 p-2 rounded-lg mb-1">
-                          <Wallet className="h-5 w-5 text-green-600" />
-                        </div>
-                        <p className="text-gray-700 text-xs text-center">
-                          Available Balance
-                        </p>
-                      </div>
-                      <p className="text-lg font-bold text-green-600">
-                        {wallet.availableBalance.toLocaleString()}{" "}
-                        {wallet.currency}
-                      </p>
-                    </div>
-                    <div className="flex flex-col items-center">
-                      <div className="mb-2 flex flex-col items-center">
-                        <div className="bg-yellow-500/20 p-2 rounded-lg mb-1">
-                          <TrendingUp className="h-5 w-5 text-yellow-600" />
-                        </div>
-                        <p className="text-gray-700 text-xs text-center">Current Balance</p>
-                      </div>
-                      <p className="text-lg font-bold text-yellow-600">
-                        {wallet.balance.toLocaleString()} {wallet.currency}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex gap-4">
-                  <Button
-                    onClick={() => setShowTopUpModal(true)}
-                    className="flex-1 bg-green-600 hover:bg-green-700"
-                  >
-                    <Plus className="h-4 w-4 mr-2" />
-                    Top Up Wallet
-                  </Button>
-                  <Button
-                    variant="outline"
-                    className="flex-1"
-                    onClick={() => setShowWithdrawModal(true)}
-                  >
-                    <ArrowDownRight className="h-4 w-4 mr-2" />
-                    Withdraw
-                  </Button>
-                </div>
-              </div>
+            <CardContent className="p-4 sm:p-5">
+              <TraderWalletCard
+                wallet={wallet}
+                onTopUp={() => setShowTopUpModal(true)}
+                onWithdraw={() => setShowWithdrawModal(true)}
+              />
             </CardContent>
           </Card>
 

@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -10,7 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { traderService } from "@/app/services/traderService";
 import { paymentMethodService } from "@/app/services/paymentMethodService";
 import {toast} from "sonner";
-import { Loader2 } from "lucide-react";
+import { Loader2, Smartphone, RefreshCcw, CheckCircle2 } from "lucide-react";
 
 interface PaymentMethod {
   id: string;
@@ -24,11 +24,19 @@ interface TopUpModalProps {
   onSuccess: (redirectUrl?: string) => void;
 }
 
+const POLL_INTERVAL_MS = 5000;
+const MAX_POLL_ATTEMPTS = 36;
+
 export function TopUpModal({ isOpen, onClose, onSuccess }: TopUpModalProps) {
   const [loading, setLoading] = useState(false);
   const [paymentMethods, setPaymentMethods] = useState<PaymentMethod[]>([]);
-  const [showPaymentContinue, setShowPaymentContinue] = useState(false);
-  const [redirectUrl, setRedirectUrl] = useState("");
+  const [stage, setStage] = useState<"form" | "pending">("form");
+  const [transactionId, setTransactionId] = useState("");
+  const [notice, setNotice] = useState("");
+  const [checking, setChecking] = useState(false);
+  const [pollActive, setPollActive] = useState(false);
+  const checkInFlight = useRef(false);
+  const attempts = useRef(0);
   const [formData, setFormData] = useState({
     amount: "",
     paymentMethodId: "",
@@ -55,6 +63,68 @@ export function TopUpModal({ isOpen, onClose, onSuccess }: TopUpModalProps) {
       fetchPaymentMethods();
     }
   }, [isOpen]);
+
+  useEffect(() => {
+    if (isOpen) {
+      setStage("form");
+      setTransactionId("");
+      setNotice("");
+      setPollActive(false);
+      attempts.current = 0;
+      setFormData({
+        amount: "",
+        paymentMethodId: "",
+        phoneNumber: "",
+        description: "",
+      });
+    }
+  }, [isOpen]);
+
+  const performCheck = async () => {
+    if (!transactionId || checkInFlight.current) return;
+    checkInFlight.current = true;
+    setChecking(true);
+    try {
+      const res = await traderService.verifyTopUp(transactionId);
+      const data = res?.data;
+      if (data?.verified || data?.success) {
+        attempts.current = 0;
+        setPollActive(false);
+        toast.success(`Top-up of ${formData.amount} RWF confirmed! Your wallet has been updated.`);
+        onSuccess();
+      } else if (data?.status === "failed") {
+        attempts.current = 0;
+        setPollActive(false);
+        toast.error("Payment failed. Please try again.");
+        handleClose();
+      } else {
+        setNotice(
+          data?.message || "Payment not yet confirmed. Waiting for confirmation..."
+        );
+      }
+    } catch (error: any) {
+      console.error("Verify top-up error:", error);
+      setNotice("Could not check payment status. Trying again...");
+    } finally {
+      checkInFlight.current = false;
+      setChecking(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!pollActive || stage !== "pending" || !transactionId) return;
+    const id = setInterval(() => {
+      attempts.current += 1;
+      if (attempts.current > MAX_POLL_ATTEMPTS) {
+        setPollActive(false);
+        setNotice("We're still waiting for confirmation from your payment provider. Use \"I've Paid — Check Status\" once you've completed the payment.");
+        return;
+      }
+      performCheck();
+    }, POLL_INTERVAL_MS);
+    return () => clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pollActive, stage, transactionId]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -85,19 +155,29 @@ export function TopUpModal({ isOpen, onClose, onSuccess }: TopUpModalProps) {
       });
 
       if (response.success || response.data) {
+        const transaction = response.data?.transaction;
+        const redirectUrl = response.data?.redirectUrl;
+        setTransactionId(transaction?.id || "");
+        attempts.current = 0;
+
         if (selectedMethod?.name === "CARD") {
-          const redirectUrl = response.data?.redirectUrl;
           if (redirectUrl) {
-            setRedirectUrl(redirectUrl);
-            setShowPaymentContinue(true);
+            window.open(redirectUrl, "_blank", "noopener,noreferrer");
+            setNotice("Complete your payment in the new tab. Your wallet will update automatically once confirmed.");
           } else {
-            toast.error("Payment redirect URL not received");
+            setNotice("Payment link was not generated. Checking payment status...");
           }
         } else {
-          toast.success("Top-up initiated successfully!");
-          onSuccess();
-          handleClose();
+          if (redirectUrl) {
+            window.open(redirectUrl, "_blank", "noopener,noreferrer");
+            setNotice("Complete the payment on the opened page or your phone.");
+          } else {
+            setNotice(`A ${formData.amount} RWF payment request was sent to ${formData.phoneNumber}. Confirm it on your phone if prompted.`);
+          }
         }
+
+        setStage("pending");
+        setPollActive(true);
       }
     } catch (error: any) {
       console.error("Top-up error:", error);
@@ -108,28 +188,12 @@ export function TopUpModal({ isOpen, onClose, onSuccess }: TopUpModalProps) {
   };
 
   const handleClose = () => {
-    if (!loading) {
-      onClose();
-      setShowPaymentContinue(false);
-      setRedirectUrl("");
-      setFormData({
-        amount: "",
-        paymentMethodId: "",
-        phoneNumber: "",
-        description: "",
-      });
-    }
-  };
-
-  const handleContinuePayment = () => {
-    setLoading(true);
-    window.location.href = redirectUrl;
-  };
-
-  const handleCancelPayment = () => {
-    setShowPaymentContinue(false);
-    setRedirectUrl("");
-    toast.info("Payment cancelled");
+    setPollActive(false);
+    attempts.current = 0;
+    setStage("form");
+    setTransactionId("");
+    setNotice("");
+    onClose();
   };
 
   const selectedMethod = paymentMethods.find(method => method.id === formData.paymentMethodId);
@@ -139,32 +203,49 @@ export function TopUpModal({ isOpen, onClose, onSuccess }: TopUpModalProps) {
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>
-            {showPaymentContinue ? "Complete Payment" : "Top Up Digital Food Store Wallet"}
+            {stage === "pending" ? "Confirming Payment" : "Top Up Digital Food Store Wallet"}
           </DialogTitle>
         </DialogHeader>
         
-        {showPaymentContinue ? (
+        {stage === "pending" ? (
           <div className="space-y-4">
-            <p className="text-gray-600 text-sm">
-              Click Continue to complete your payment on Flutterwave.
-            </p>
+            <div className="flex items-start gap-3 rounded-lg bg-amber-50 p-3">
+              <Smartphone className="h-5 w-5 text-amber-600 mt-0.5 shrink-0" />
+              <p className="text-sm text-amber-800">{notice}</p>
+            </div>
+            <div className="flex items-center gap-2 text-sm text-gray-600">
+              {checking ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <RefreshCcw className="h-4 w-4" />
+              )}
+              <span>
+                {checking
+                  ? "Checking payment status..."
+                  : "Waiting for payment confirmation... Keep this window open."}
+              </span>
+            </div>
             <div className="flex gap-3">
               <Button
                 type="button"
                 variant="outline"
-                onClick={handleCancelPayment}
-                disabled={loading}
+                onClick={handleClose}
+                disabled={checking}
                 className="flex-1"
               >
                 Cancel
               </Button>
               <Button
-                onClick={handleContinuePayment}
-                disabled={loading}
+                type="button"
+                onClick={performCheck}
+                disabled={checking}
                 className="flex-1 bg-green-600 hover:bg-green-700"
               >
-                {loading && <Loader2 className="h-4 w-4 animate-spin mr-2" />}
-                Continue
+                {checking ? (
+                  <><Loader2 className="h-4 w-4 animate-spin mr-2" />Checking...</>
+                ) : (
+                  <><CheckCircle2 className="h-4 w-4 mr-2" />I've Paid — Check Status</>
+                )}
               </Button>
             </div>
           </div>
