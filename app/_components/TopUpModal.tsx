@@ -10,7 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { traderService } from "@/app/services/traderService";
 import { paymentMethodService } from "@/app/services/paymentMethodService";
 import {toast} from "sonner";
-import { Loader2, Smartphone, RefreshCcw, CheckCircle2 } from "lucide-react";
+import { Loader2, Smartphone, RefreshCcw, CheckCircle2, ExternalLink } from "lucide-react";
 
 interface PaymentMethod {
   id: string;
@@ -32,6 +32,7 @@ export function TopUpModal({ isOpen, onClose, onSuccess }: TopUpModalProps) {
   const [paymentMethods, setPaymentMethods] = useState<PaymentMethod[]>([]);
   const [stage, setStage] = useState<"form" | "pending">("form");
   const [transactionId, setTransactionId] = useState("");
+  const [redirectUrl, setRedirectUrl] = useState("");
   const [notice, setNotice] = useState("");
   const [checking, setChecking] = useState(false);
   const [pollActive, setPollActive] = useState(false);
@@ -68,6 +69,7 @@ export function TopUpModal({ isOpen, onClose, onSuccess }: TopUpModalProps) {
     if (isOpen) {
       setStage("form");
       setTransactionId("");
+      setRedirectUrl("");
       setNotice("");
       setPollActive(false);
       attempts.current = 0;
@@ -77,6 +79,24 @@ export function TopUpModal({ isOpen, onClose, onSuccess }: TopUpModalProps) {
         phoneNumber: "",
         description: "",
       });
+
+      try {
+        const raw = localStorage.getItem("fb_trader_pending_topup");
+        if (raw) {
+          const pending = JSON.parse(raw);
+          if (pending?.txId) {
+            setTransactionId(pending.txId);
+            setRedirectUrl(pending.redirectUrl || "");
+            setNotice(
+              "Resuming your card payment. Complete it on Flutterwave's page — your wallet is topped up automatically once confirmed."
+            );
+            setStage("pending");
+            setPollActive(true);
+          }
+        }
+      } catch (e) {
+        console.warn(e);
+      }
     }
   }, [isOpen]);
 
@@ -90,6 +110,11 @@ export function TopUpModal({ isOpen, onClose, onSuccess }: TopUpModalProps) {
       if (data?.verified || data?.success) {
         attempts.current = 0;
         setPollActive(false);
+        try {
+          localStorage.removeItem("fb_trader_pending_topup");
+        } catch (e) {
+          console.warn(e);
+        }
         toast.success(`Top-up of ${formData.amount} RWF confirmed! Your wallet has been updated.`);
         onSuccess();
       } else if (data?.status === "failed") {
@@ -160,17 +185,28 @@ export function TopUpModal({ isOpen, onClose, onSuccess }: TopUpModalProps) {
         setTransactionId(transaction?.id || "");
         attempts.current = 0;
 
+        setRedirectUrl(redirectUrl || "");
+
+        if (redirectUrl && transaction?.id) {
+          try {
+            localStorage.setItem(
+              "fb_trader_pending_topup",
+              JSON.stringify({ txId: transaction.id, redirectUrl })
+            );
+          } catch (e) {
+            console.warn(e);
+          }
+        }
+
         if (selectedMethod?.name === "CARD") {
           if (redirectUrl) {
-            window.open(redirectUrl, "_blank", "noopener,noreferrer");
-            setNotice("Complete your payment in the new tab. Your wallet will update automatically once confirmed.");
+            setNotice("Tap Continue below to open Flutterwave's secure payment page. Your wallet is topped up automatically once payment is confirmed.");
           } else {
             setNotice("Payment link was not generated. Checking payment status...");
           }
         } else {
           if (redirectUrl) {
-            window.open(redirectUrl, "_blank", "noopener,noreferrer");
-            setNotice("Complete the payment on the opened page or your phone.");
+            setNotice("Connect the payment on the Flutterwave page below or approve it on your phone.");
           } else {
             setNotice(`A ${formData.amount} RWF payment request was sent to ${formData.phoneNumber}. Confirm it on your phone if prompted.`);
           }
@@ -187,12 +223,35 @@ export function TopUpModal({ isOpen, onClose, onSuccess }: TopUpModalProps) {
     }
   };
 
+  const handleGoToPayment = () => {
+    if (!redirectUrl) return;
+    if (transactionId) {
+      try {
+        localStorage.setItem(
+          "fb_trader_pending_topup",
+          JSON.stringify({ txId: transactionId, redirectUrl })
+        );
+      } catch (e) {
+        console.warn(e);
+      }
+    }
+    // Redirect the user to Flutterwave's hosted payment page. The wallet is
+    // topped up automatically once payment is confirmed.
+    window.location.href = redirectUrl;
+  };
+
   const handleClose = () => {
     setPollActive(false);
     attempts.current = 0;
     setStage("form");
     setTransactionId("");
+    setRedirectUrl("");
     setNotice("");
+    try {
+      localStorage.removeItem("fb_trader_pending_topup");
+    } catch (e) {
+      console.warn(e);
+    }
     onClose();
   };
 
@@ -225,6 +284,16 @@ export function TopUpModal({ isOpen, onClose, onSuccess }: TopUpModalProps) {
                   : "Waiting for payment confirmation... Keep this window open."}
               </span>
             </div>
+            {redirectUrl && (
+              <button
+                type="button"
+                onClick={handleGoToPayment}
+                className="w-full h-11 rounded-md flex items-center justify-center gap-2 text-sm font-medium text-white bg-purple-600 hover:bg-purple-700 transition-colors cursor-pointer"
+              >
+                <ExternalLink className="h-4 w-4" />
+                Continue to Flutterwave Payment
+              </button>
+            )}
             <div className="flex gap-3">
               <Button
                 type="button"
