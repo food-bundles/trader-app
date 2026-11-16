@@ -37,10 +37,10 @@ export default function TraderSettingsPage() {
   const commission = wallet?.commission || status?.commission || 0;
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="space-y-6 px-4 pb-6 sm:px-6">
       <div>
-        <h1 className="text-xl font-bold text-gray-900">Settings</h1>
-        <p className="text-sm text-gray-600 mt-1">
+        <h2 className="fb-display m-0 text-[22px] font-bold tracking-[-0.3px] text-[#0B2E1F]">Delegation and commission</h2>
+        <p className="text-sm text-[#4A6358] mt-1">
           Manage your trader account settings and preferences
         </p>
       </div>
@@ -49,17 +49,17 @@ export default function TraderSettingsPage() {
       <Card className="p-2 rounded">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="flex items-center gap-2 ">
-            <p className="text-sm text-gray-600">Delegation Status :</p>
+            <p className="text-sm text-[#4A6358]">Delegation Status :</p>
             {isLoading ? (
               <Skeleton className="h-6 w-24 " />
             ) : (
               <p
                 className={`text-sm font-semibold  ${
                   delegationStatus === "ACCEPTED"
-                    ? "text-green-600"
+                    ? "text-[#007A35]"
                     : delegationStatus === "PENDING"
                       ? "text-yellow-600"
-                      : "text-gray-600"
+                      : "text-[#4A6358]"
                 }`}
               >
                 {delegationStatus === "ACCEPTED"
@@ -71,21 +71,21 @@ export default function TraderSettingsPage() {
             )}
           </div>
           <div className="flex items-center gap-2 ">
-            <p className="text-sm text-gray-600">Commission Mode :</p>
+            <p className="text-sm text-[#4A6358]">Commission Mode :</p>
             {isLoading ? (
               <Skeleton className="h-6 w-24 " />
             ) : (
-              <p className="font-semibold text-gray-600">
+              <p className="font-semibold text-[#4A6358]">
                 {wallet?.commissionMode.toLowerCase() || status?.commissionMode.toLowerCase() || "Normal"}
               </p>
             )}
           </div>
           <div className="flex items-center gap-2 ">
-            <p className="text-sm text-gray-600">Commission Rate :</p>
+            <p className="text-sm text-[#4A6358]">Commission Rate :</p>
             {isLoading ? (
               <Skeleton className="h-6 w-16" />
             ) : (
-              <p className="font-semibold text-gray-600">{commission}%</p>
+              <p className="font-semibold text-[#4A6358]">{commission}%</p>
             )}
           </div>
         </div>

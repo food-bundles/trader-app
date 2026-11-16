@@ -112,14 +112,14 @@ export function DelegationSettings({ commission }: { commission: number }) {
     <>
       <Card className="p-4 min-h-35 w-full sm:w-64">
         <div className="flex flex-col items-start space-y-3">
-          <div className="flex items-center w-full  gap-2 pb-2 border-b border-gray-200">
-            <div className="p-3 bg-green-50 rounded-full">
-              <UserCheck className="h-4 w-4 text-green-600" />
+          <div className="flex items-center w-full  gap-2 pb-2 border-b border-[#DCE6DF]">
+            <div className="p-3 bg-[#EFFAF3] rounded-full">
+              <UserCheck className="h-4 w-4 text-[#007A35]" />
             </div>
-            <h3 className="font-semibold text-gray-900">Delegation</h3>
+            <h3 className="font-semibold text-[#0B2E1F]">Delegation</h3>
           </div>
           <div className="flex items-center justify-between w-full">
-            <p className="text-xs text-gray-600">
+            <p className="text-xs text-[#4A6358]">
               {isActive
                 ? "FB trading on your behalf"
                 : isPending
@@ -142,7 +142,7 @@ export function DelegationSettings({ commission }: { commission: number }) {
             <Button
               onClick={() => setShowAcceptModal(true)}
               size="sm"
-              className="w-full bg-green-600 hover:bg-green-700"
+              className="w-full bg-[#0B2E1F] hover:bg-[#0F5C36]"
             >
               Accept Now
             </Button>
@@ -159,8 +159,8 @@ export function DelegationSettings({ commission }: { commission: number }) {
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4 pb-4">
-            <div className="p-4 bg-gray-50 rounded-lg">
-              <p className="text-sm text-gray-700">
+            <div className="p-4 bg-[#F6F9F7] rounded-lg">
+              <p className="text-sm text-[#2E4A3B]">
                 By submitting and confirming such a request, you grant Food
                 Bundles a limited, revocable authorization to act on your behalf
                 solely for the specified tasks. You may revoke authorization via
@@ -198,7 +198,7 @@ export function DelegationSettings({ commission }: { commission: number }) {
               <Button
                 onClick={handleRequestDelegation}
                 disabled={!agreedToTerms || isProcessing}
-                className="bg-green-600 hover:bg-green-700"
+                className="bg-[#0B2E1F] hover:bg-[#0F5C36]"
               >
                 {isProcessing ? (
                   <>
@@ -223,13 +223,13 @@ export function DelegationSettings({ commission }: { commission: number }) {
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4 py-4">
-            <div className="p-3 bg-green-50 border border-green-200 rounded">
-              <p className="text-sm text-green-800">
+            <div className="p-3 bg-[#EFFAF3] border border-green-200 rounded">
+              <p className="text-sm text-[#0B2E1F]">
                 <strong>Commission:</strong> {commission}% on delegated trades
               </p>
             </div>
             <div>
-              <label className="text-sm font-medium text-gray-700">
+              <label className="text-sm font-medium text-[#2E4A3B]">
                 OTP Code (valid for 24 hours)
               </label>
               <Input
@@ -257,7 +257,7 @@ export function DelegationSettings({ commission }: { commission: number }) {
               <Button
                 onClick={handleAcceptDelegation}
                 disabled={isProcessing || acceptOtp.length !== 6}
-                className="bg-green-600 hover:bg-green-700"
+                className="bg-[#0B2E1F] hover:bg-[#0F5C36]"
               >
                 {isProcessing ? (
                   <>

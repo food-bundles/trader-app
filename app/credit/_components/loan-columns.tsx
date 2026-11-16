@@ -75,11 +75,11 @@ const statusColor = (status: string) => {
       return "bg-violet-100 text-violet-800";
     case "ACTIVE":
     case "PARTIALLY_USED":
-      return "bg-green-100 text-green-800";
+      return "bg-[#E3F3E8] text-[#0B2E1F]";
     case "REJECTED":
       return "bg-red-100 text-red-800";
     default:
-      return "bg-gray-100 text-gray-800";
+      return "bg-[#F6F9F7] text-[#0B2E1F]";
   }
 };
 
@@ -88,7 +88,7 @@ export const loanColumns: ColumnDef<LoanSession>[] = [
     id: "index",
     header: "#",
     cell: ({ row }) => {
-      return <span className="text-xs text-gray-900">{row.index + 1}</span>;
+      return <span className="text-xs text-[#0B2E1F]">{row.index + 1}</span>;
     },
   },
   {
@@ -99,7 +99,7 @@ export const loanColumns: ColumnDef<LoanSession>[] = [
       return (
         <div>
           <div className="font-medium">{restaurant.name}</div>
-          <div className="text-sm text-gray-500">{restaurant.email}</div>
+          <div className="text-sm text-[#4A6358]">{restaurant.email}</div>
         </div>
       );
     },
@@ -110,7 +110,7 @@ export const loanColumns: ColumnDef<LoanSession>[] = [
     cell: ({ row }) => {
       const rrn = row.original.rrn;
       return (
-        <span className="font-mono text-xs bg-gray-100 px-2 py-0.5 rounded">
+        <span className="font-mono text-xs bg-[#F6F9F7] px-2 py-0.5 rounded">
           {rrn}
         </span>
       );
@@ -129,9 +129,9 @@ export const loanColumns: ColumnDef<LoanSession>[] = [
     header: "Approved Amount",
     cell: ({ row }) => {
       const amount = row.original.approvedAmount;
-      if (!amount) return <span className="text-xs text-gray-400">—</span>;
+      if (!amount) return <span className="text-xs text-[#7A8E83]">—</span>;
       return (
-        <span className="font-medium text-green-700">
+        <span className="font-medium text-[#007A35]">
           {amount.toLocaleString()} RWF
         </span>
       );
@@ -142,9 +142,9 @@ export const loanColumns: ColumnDef<LoanSession>[] = [
     header: "Card (PAN)",
     cell: ({ row }) => {
       const pan = row.original.card?.pan;
-      if (!pan) return <span className="text-xs text-gray-400">—</span>;
+      if (!pan) return <span className="text-xs text-[#7A8E83]">—</span>;
       return (
-        <span className="font-mono text-xs text-gray-500">
+        <span className="font-mono text-xs text-[#4A6358]">
           {pan.replace(/(.{4})/g, "$1 ").trim()}
         </span>
       );
@@ -164,7 +164,7 @@ export const loanColumns: ColumnDef<LoanSession>[] = [
     cell: ({ row }) => {
       const date = row.original.requestedAt;
       return (
-        <span className="text-xs text-gray-500">
+        <span className="text-xs text-[#4A6358]">
           {date ? new Date(date).toLocaleDateString() : "—"}
         </span>
       );

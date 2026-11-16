@@ -51,14 +51,14 @@ export function CommissionSettings({
     <>
       <Card className="p-4 h-35 w-full sm:w-64">
         <div className="flex flex-col items-start text-center space-y-3">
-          <div className="flex items-center w-full gap-2 pb-2 border-b border-gray-200">
+          <div className="flex items-center w-full gap-2 pb-2 border-b border-[#DCE6DF]">
             <div className="p-3 bg-yellow-50 rounded-full">
               <Percent className="h-4 w-4 text-yellow-600" />
             </div>
-            <h3 className="font-semibold text-gray-900">Commission Mode</h3>
+            <h3 className="font-semibold text-[#0B2E1F]">Commission Mode</h3>
           </div>
           <div className="flex items-center justify-between w-full">
-            <p className="text-xs text-gray-600">
+            <p className="text-xs text-[#4A6358]">
               {isFixed ? "Fixed monthly on balance" : "Per voucher approval"}
             </p>
             <Switch checked={isFixed} onCheckedChange={handleToggleMode} />
@@ -75,8 +75,8 @@ export function CommissionSettings({
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4 py-1">
-            <div className="p-3 bg-green-50 border border-green-200 rounded">
-              <p className="text-sm text-gray-700">
+            <div className="p-3 bg-[#EFFAF3] border border-green-200 rounded">
+              <p className="text-sm text-[#2E4A3B]">
                 {pendingMode === "FIXED"
                   ? "By submitting and confirming such a request, you grant Food Bundles a limited, revocable authorization to act on your behalf solely for the specified tasks. You may revoke authorization via the Platform, effective upon confirmation."
                   : "Commission will be charged per voucher approval and you will approve yourself."}
@@ -96,7 +96,7 @@ export function CommissionSettings({
               <Button
                 onClick={confirmToggle}
                 disabled={isProcessing}
-                className="bg-green-600 hover:bg-green-700"
+                className="bg-[#0B2E1F] hover:bg-[#0F5C36]"
               >
                 {isProcessing ? (
                   <>

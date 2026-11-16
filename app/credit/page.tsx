@@ -27,7 +27,7 @@ export default function LoansPage() {
 
   if (loading) {
     return (
-      <div className="p-6">
+      <div className="px-4 pb-6 sm:px-6">
         <div className="space-y-4">
           <Skeleton className="h-8 w-64" />
           <Skeleton className="h-64 w-full" />

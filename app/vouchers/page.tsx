@@ -104,7 +104,7 @@ export default function VouchersPage() {
 
   if (loading && vouchers.length === 0) {
     return (
-      <div className="p-6">
+      <div className="px-4 pb-6 sm:px-6">
         <div className="space-y-4">
           <Skeleton className="h-8 w-64" />
           <Skeleton className="h-64 w-full" />
@@ -116,8 +116,8 @@ export default function VouchersPage() {
   return (
     <div className="p-2">
       <div className="mb-4">
-        <h1 className="text-xl font-bold text-gray-900">Voucher Management</h1>
-        <p className="text-gray-600 text-sm">Manage vouchers you've approved for restaurants</p>
+        <h1 className="text-xl font-bold text-[#0B2E1F]">Voucher Management</h1>
+        <p className="text-[#4A6358] text-sm">Manage vouchers you've approved for restaurants</p>
       </div>
 
       {/* Tabs */}
@@ -127,8 +127,8 @@ export default function VouchersPage() {
             onClick={() => handleTabChange("active")}
             className={`py-2 px-1 border-b-2 font-medium text-sm ${
               activeTab === "active"
-                ? "border-green-500 text-green-600"
-                : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
+                ? "border-green-500 text-[#007A35]"
+                : "border-transparent text-[#4A6358] hover:text-gray-700 hover:border-gray-300"
             }`}
           >
             Approved Vouchers
@@ -137,8 +137,8 @@ export default function VouchersPage() {
             onClick={() => handleTabChange("expired")}
             className={`py-2 px-1 border-b-2 font-medium text-sm ${
               activeTab === "expired"
-                ? "border-green-500 text-green-600"
-                : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
+                ? "border-green-500 text-[#007A35]"
+                : "border-transparent text-[#4A6358] hover:text-gray-700 hover:border-gray-300"
             }`}
           >
             Expired Vouchers

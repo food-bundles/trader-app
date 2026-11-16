@@ -93,7 +93,7 @@ export function DelegationHistory() {
             {row.original.endedAt ? (
               formatDate(row.original.endedAt)
             ) : (
-              <span className="text-green-600 font-medium">Active</span>
+              <span className="text-[#007A35] font-medium">Active</span>
             )}
           </span>
         ),
@@ -112,12 +112,12 @@ export function DelegationHistory() {
         header: "Status",
         cell: ({ row }) =>
           row.original.endedAt ? (
-            <div className="flex items-center gap-1 text-gray-600">
+            <div className="flex items-center gap-1 text-[#4A6358]">
               <XCircle className="h-4 w-4" />
               <span className="text-xs">Ended</span>
             </div>
           ) : (
-            <div className="flex items-center gap-1 text-green-600">
+            <div className="flex items-center gap-1 text-[#007A35]">
               <CheckCircle2 className="h-4 w-4" />
               <span className="text-xs">Active</span>
             </div>
@@ -131,16 +131,16 @@ export function DelegationHistory() {
      <div className="px-6 space-y-2">
       <div className="space-y-4">
         <div>
-          <h2 className="text-xl font-bold text-gray-800">Delegation History</h2>
-          <p className="text-sm text-gray-600 mt-1">
+          <h2 className="text-xl font-bold text-[#0B2E1F]">Delegation History</h2>
+          <p className="text-sm text-[#4A6358] mt-1">
             View all periods when Food Bundles had control of your wallet
           </p>
         </div>
 
         {!isLoading && history.length === 0 ? (
           <div className="text-center py-8">
-            <Calendar className="h-12 w-12 text-gray-400 mx-auto mb-3" />
-            <p className="text-sm text-gray-600">No delegation history found</p>
+            <Calendar className="h-12 w-12 text-[#7A8E83] mx-auto mb-3" />
+            <p className="text-sm text-[#4A6358]">No delegation history found</p>
           </div>
         ) : (
           <DataTable

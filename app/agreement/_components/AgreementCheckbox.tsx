@@ -54,7 +54,7 @@ export default function AgreementCheckbox() {
       <button
         onClick={handleAccept}
         disabled={!agreed || isLoading}
-        className="w-full bg-green-600 text-white py-2.5 sm:py-2 px-4 text-sm sm:text-base rounded-lg font-semibold disabled:opacity-50 disabled:cursor-not-allowed hover:bg-green-700 transition-colors flex items-center justify-center gap-2"
+        className="w-full bg-[#0B2E1F] text-white py-2.5 sm:py-2 px-4 text-sm sm:text-base rounded-lg font-semibold disabled:opacity-50 disabled:cursor-not-allowed hover:bg-green-700 transition-colors flex items-center justify-center gap-2"
       >
         {isLoading && <Loader2 className="h-4 w-4 animate-spin" />}
         {isLoading ? "Saving..." : "Accept Agreement"}

@@ -109,15 +109,15 @@ export default function NotificationsDrawer({
     if (!notification.isRead) {
       return "bg-yellow-50 border-yellow-200";
     }
-    return "bg-green-50 border-green-200";
+    return "bg-[#EFFAF3] border-green-200";
   };
 
   const getEventTypeColor = (eventType: string) => {
     switch (eventType) {
-      case 'VOUCHER_ISSUED': return 'bg-green-200 text-green-800';
+      case 'VOUCHER_ISSUED': return 'bg-green-200 text-[#0B2E1F]';
       case 'NEW_ORDER_PLACED': return 'bg-blue-200 text-blue-800';
       case 'ORDER_COMPLETED': return 'bg-purple-200 text-purple-800';
-      default: return 'bg-gray-200 text-gray-800';
+      default: return 'bg-gray-200 text-[#0B2E1F]';
     }
   };
 
@@ -130,7 +130,7 @@ export default function NotificationsDrawer({
       );
     }
     return (
-      <span className="px-3 py-1 bg-gray-200 text-gray-600 text-xs font-medium rounded-full">
+      <span className="px-3 py-1 bg-gray-200 text-[#4A6358] text-xs font-medium rounded-full">
         Read
       </span>
     );
@@ -144,13 +144,13 @@ export default function NotificationsDrawer({
       )}
 
       <div
-        className={`fixed top-0 right-0 h-full bg-white text-gray-900 z-50 transform transition-all duration-300 ease-in-out overflow-y-auto shadow-2xl border-l border-gray-200 scrollbar-hide
+        className={`fixed top-0 right-0 h-full bg-white text-[#0B2E1F] z-50 transform transition-all duration-300 ease-in-out overflow-y-auto shadow-2xl border-l border-[#DCE6DF] scrollbar-hide
           w-[90vw] sm:w-[400px] md:w-[440px]
           ${isOpen ? "translate-x-0" : "translate-x-full"
           }`}
       >
         {/* Header */}
-        <div className="sticky top-0 z-10 bg-green-700 border-b border-gray-200 flex justify-between items-center px-6 py-3">
+        <div className="sticky top-0 z-10 bg-green-700 border-b border-[#DCE6DF] flex justify-between items-center px-6 py-3">
           <div className="flex items-center gap-2">
             <span className="text-xl text-white font-bold">
               Notifications
@@ -163,7 +163,7 @@ export default function NotificationsDrawer({
           </div>
           <button
             onClick={onClose}
-            className="text-gray-500 hover:text-gray-700 transition-colors hover:rotate-90 transform duration-200"
+            className="text-[#4A6358] hover:text-gray-700 transition-colors hover:rotate-90 transform duration-200"
           >
             <X className="w-6 h-6 text-white cursor-pointer" />
           </button>
@@ -173,7 +173,7 @@ export default function NotificationsDrawer({
         <div className="p-6 space-y-6">
           {/* Mark all read button */}
           <div className="flex justify-between items-center">
-            <p className="text-gray-600 text-sm">
+            <p className="text-[#4A6358] text-sm">
               You have {unreadCount} unread notifications
             </p>
             <Button
@@ -186,7 +186,7 @@ export default function NotificationsDrawer({
           </div>
 
           {/* Filter tabs */}
-          <div className="flex items-center gap-6 border-b border-gray-200">
+          <div className="flex items-center gap-6 border-b border-[#DCE6DF]">
             {[
               { key: "all", label: "All" },
               { key: "read", label: "Read" },
@@ -198,8 +198,8 @@ export default function NotificationsDrawer({
                   setActiveFilter(filter.key as "all" | "read" | "unread")
                 }
                 className={`pb-3 text-sm font-medium transition-colors ${activeFilter === filter.key
-                    ? "text-gray-900 border-b-2 border-gray-900"
-                    : "text-gray-500 hover:text-gray-700"
+                    ? "text-[#0B2E1F] border-b-2 border-gray-900"
+                    : "text-[#4A6358] hover:text-gray-700"
                   }`}
               >
                 {filter.label}
@@ -216,7 +216,7 @@ export default function NotificationsDrawer({
             ) : filteredNotifications.length === 0 ? (
               <Card className="">
                 <CardContent className="p-8 text-center">
-                  <p className="text-gray-500">No notifications found</p>
+                  <p className="text-[#4A6358]">No notifications found</p>
                 </CardContent>
               </Card>
             ) : (
@@ -234,7 +234,7 @@ export default function NotificationsDrawer({
                   <CardContent className="p-4 ">
                     <div className="space-y-3">
                       <div className="flex items-start justify-between">
-                        <h3 className="font-semibold text-gray-900 text-sm">
+                        <h3 className="font-semibold text-[#0B2E1F] text-sm">
                           {notification.title}
                         </h3>
                         <div
@@ -244,7 +244,7 @@ export default function NotificationsDrawer({
                           {getStatusBadge(notification)}
                         </div>
                       </div>
-                      <p className="text-gray-700 text-sm">
+                      <p className="text-[#2E4A3B] text-sm">
                         {notification.message}
                       </p>
                       <div className="flex items-center justify-between">
@@ -252,7 +252,7 @@ export default function NotificationsDrawer({
                           <span className={`px-2 py-1 text-xs rounded-full ${getEventTypeColor(notification.eventType)}`}>
                             {notification.eventType.replace('_', ' ')}
                           </span>
-                          <p className="text-xs text-gray-500">
+                          <p className="text-xs text-[#4A6358]">
                             {formatDistanceToNow(new Date(notification.createdAt), { addSuffix: true })}
                           </p>
                         </div>

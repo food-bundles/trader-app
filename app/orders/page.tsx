@@ -90,7 +90,7 @@ export default function OrdersPage() {
 
   if (loading) {
     return (
-      <div className="p-6">
+      <div className="px-4 pb-6 sm:px-6">
         <div className="space-y-4">
           <Skeleton className="h-8 w-64" />
           <Skeleton className="h-64 w-full" />
@@ -102,8 +102,8 @@ export default function OrdersPage() {
   return (
     <div className="p-6">
       <div className="mb-6">
-        <h1 className="text-xl font-bold text-gray-900">Order Management</h1>
-        <p className="text-gray-600">Orders paid with vouchers you've approved</p>
+        <h1 className="text-xl font-bold text-[#0B2E1F]">Order Management</h1>
+        <p className="text-[#4A6358]">Orders paid with vouchers you've approved</p>
       </div>
 
       <DataTable

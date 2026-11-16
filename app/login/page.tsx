@@ -6,6 +6,7 @@ import { useState, useEffect } from "react";
 import { Input } from "@/components/ui/input";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { ILoginData } from "@/lib/types";
 import { authService } from "@/app/services/authService";
 import { setToken } from "@/app/hooks/axiosClient";
@@ -24,26 +25,25 @@ function LoginForm() {
 
   useEffect(() => {
     const savedIdentifier = localStorage.getItem("loginIdentifier");
-    const savedPassword = localStorage.getItem("loginPassword");
     const savedRememberMe = localStorage.getItem("rememberMe") === "true";
+    // Passwords are never stored in the browser: remove one an older version saved
+    localStorage.removeItem("loginPassword");
     if (savedIdentifier && savedRememberMe) {
       setIdentifier(savedIdentifier);
       setRememberMe(true);
     }
-    if (savedPassword && savedRememberMe) setPassword(savedPassword);
   }, []);
 
   useEffect(() => {
     if (rememberMe) {
       localStorage.setItem("loginIdentifier", identifier);
-      localStorage.setItem("loginPassword", password);
       localStorage.setItem("rememberMe", "true");
     } else {
       localStorage.removeItem("loginIdentifier");
       localStorage.removeItem("loginPassword");
       localStorage.removeItem("rememberMe");
     }
-  }, [identifier, password, rememberMe]);
+  }, [identifier, rememberMe]);
 
   useEffect(() => {
     const checkBackend = async () => {
@@ -155,29 +155,41 @@ function LoginForm() {
   }
 
   return (
-    <div className="w-full max-w-3xl flex">
-      <div className="hidden lg:flex w-1/2 bg-white p-8 flex-col justify-center rounded-none shadow">
-        <h2 className="text-ms font-medium text-gray-900 mb-4">Welcome Back!</h2>
-        <p className="text-xs text-gray-900">
-          Sign in to access your Curuza Trader account.
-        </p>
+    <div className="grid w-full max-w-[960px] overflow-hidden rounded-[24px] bg-white shadow-[0_40px_80px_-30px_#0B2E1F66] lg:grid-cols-2">
+      <div className="relative hidden flex-col justify-between overflow-hidden bg-[#0B2E1F] p-10 text-white lg:flex">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{ background: "radial-gradient(circle at 0% 0%, #00D04855 0, transparent 50%), radial-gradient(circle at 100% 100%, #18A0A044 0, transparent 50%)" }}
+        />
+        <span className="relative inline-flex w-fit items-center gap-2.5 rounded-full bg-white py-1 pl-1.5 pr-3.5">
+          <Image src="/food-bundles-logo.png" alt="" width={28} height={28} className="h-7 w-auto" priority />
+          <span className="fb-display text-[15px] font-bold tracking-tight text-[#0B2E1F]">Food Bundles</span>
+        </span>
+        <div className="relative">
+          <p className="m-0 text-[13px] font-bold uppercase tracking-[1.4px] text-[#7CF2A6]">Trader portal</p>
+          <h2 className="fb-display m-0 mt-3 text-[40px] font-bold leading-[1.02] tracking-[-1px]">Welcome back.</h2>
+          <p className="m-0 mt-4 max-w-[340px] text-[16px] leading-relaxed text-[#E4F5EA]">
+            Give credit to Food Bundles customers, follow your vouchers and earn commission on every order.
+          </p>
+        </div>
+        <p className="relative m-0 text-[13px] text-white/60">curuza.africa · Food Bundles</p>
       </div>
 
-      <div className="w-full lg:w-1/2 bg-white p-8 shadow">
+      <div className="w-full p-7 sm:p-10">
         {!isBackendAvailable && (
-          <div className="bg-yellow-50 border border-yellow-200 text-yellow-700 px-4 py-3 text-sm mb-4">
+          <div className="mb-4 rounded-xl border border-yellow-200 bg-yellow-50 px-4 py-3 text-sm text-yellow-800">
             {backendMessage}
           </div>
         )}
         {error && (
-          <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 text-sm mb-4">
+          <div className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
             {error}
           </div>
         )}
 
-        <h2 className="text-ms font-bold text-gray-900 mb-4">
-          Sign in to your account
-        </h2>
+        <h2 className="fb-display m-0 text-[28px] font-bold tracking-[-0.6px] text-[#0B2E1F]">Sign in</h2>
+        <p className="m-0 mb-6 mt-1 text-[15px] text-[#4A6358]">Use your email, TIN number or phone.</p>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="relative">
             <Input
@@ -188,9 +200,11 @@ function LoginForm() {
                 setIdentifier(e.target.value);
                 if (identifierError) setIdentifierError("");
               }}
-              placeholder="Email/Tin number/Phone"
-              className={`pl-10 h-10 text-[13px] focus:border-green-500 focus:ring-green-500 rounded-none text-gray-900 ${
-                identifierError ? "border-red-500" : "border-gray-300"
+              placeholder="Email, TIN number or phone"
+              aria-label="Email, TIN number or phone"
+              autoComplete="username"
+              className={`h-12 rounded-xl border bg-white px-4 text-[15px] text-[#0B2E1F] placeholder:text-[#7A8E83] focus-visible:border-[#00A43A] focus-visible:ring-2 focus-visible:ring-[#00A43A]/25 ${
+                identifierError ? "border-red-500" : "border-[#DCE6DF]"
               }`}
               disabled={!isBackendAvailable || isLoading}
             />
@@ -209,15 +223,18 @@ function LoginForm() {
                 if (passwordError) setPasswordError("");
               }}
               placeholder="Password"
-              className={`pl-10 h-10 text-[13px] focus:border-green-500 focus:ring-green-500 rounded-none text-gray-900 ${
-                passwordError ? "border-red-500" : "border-gray-300"
+              aria-label="Password"
+              autoComplete="current-password"
+              className={`pr-12 h-12 rounded-xl border bg-white px-4 text-[15px] text-[#0B2E1F] placeholder:text-[#7A8E83] focus-visible:border-[#00A43A] focus-visible:ring-2 focus-visible:ring-[#00A43A]/25 ${
+                passwordError ? "border-red-500" : "border-[#DCE6DF]"
               }`}
               disabled={!isBackendAvailable || isLoading}
             />
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-3 text-gray-900 hover:text-gray-800 cursor-pointer"
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              className="absolute right-1 top-1 flex h-10 w-10 items-center justify-center rounded-full text-[#4A6358] hover:text-[#0B2E1F] cursor-pointer"
             >
               {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
             </button>
@@ -227,18 +244,18 @@ function LoginForm() {
           </div>
 
           <div className="flex justify-between items-center">
-            <label className="flex items-center text-[13px] text-gray-600">
+            <label className="flex items-center text-[13px] text-[#4A6358]">
               <input
                 type="checkbox"
                 checked={rememberMe}
                 onChange={(e) => setRememberMe(e.target.checked)}
-                className="w-4 h-4 text-green-700 border-gray-300 rounded focus:ring-green-700"
+                className="h-4 w-4 rounded border-[#DCE6DF] accent-[#00A43A]"
               />
-              <span className="ml-2 text-xs">Remember me</span>
+              <span className="ml-2 text-[14px]">Remember me</span>
             </label>
             <Link
               href="/forgot-password"
-              className="text-green-600 hover:text-green-700 text-xs"
+              className="text-[14px] font-bold text-[#007A35] hover:text-[#0B2E1F]"
             >
               Forgot password?
             </Link>
@@ -246,7 +263,7 @@ function LoginForm() {
 
           <button
             type="submit"
-            className="w-full h-10 bg-green-700 hover:bg-green-800 text-white text-[14px] font-medium flex items-center justify-center gap-2"
+            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#0B2E1F] text-[16px] font-bold text-white transition-colors hover:bg-[#0F5C36] disabled:opacity-60 cursor-pointer"
             disabled={isLoading || !isBackendAvailable}
           >
             {isLoading && <Loader2 className="h-4 w-4 animate-spin" />}
@@ -260,13 +277,9 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <div className="bg-white">
-      <div className="md:h-32 h-20  w-full flex items-center justify-center bg-gray-100">
-        <h1 className="text-xl font-bold text-black">Trader Portal</h1>
-      </div>
-      <div className="flex items-center justify-center py-6 px-6 lg:px-8">
-        <LoginForm />
-      </div>
+    <div className="flex min-h-screen items-center justify-center bg-[#F6F9F7] px-4 py-10 sm:px-8">
+      <h1 className="sr-only">Food Bundles trader portal: sign in</h1>
+      <LoginForm />
     </div>
   );
 }

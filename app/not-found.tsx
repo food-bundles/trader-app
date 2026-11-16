@@ -67,7 +67,7 @@ export default function NotFound() {
             </Button>
             <Button
               onClick={handleLogin}
-              className="flex items-center gap-2 font-[family-name:var(--font-source-sans)] bg-green-500 hover:bg-green-600 text-white"
+              className="flex items-center gap-2 font-[family-name:var(--font-source-sans)] bg-[#0B2E1F] hover:bg-[#0F5C36] text-white"
             >
               Login
             </Button>

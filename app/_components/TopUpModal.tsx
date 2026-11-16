@@ -213,7 +213,7 @@ export function TopUpModal({ isOpen, onClose, onSuccess }: TopUpModalProps) {
               <Smartphone className="h-5 w-5 text-amber-600 mt-0.5 shrink-0" />
               <p className="text-sm text-amber-800">{notice}</p>
             </div>
-            <div className="flex items-center gap-2 text-sm text-gray-600">
+            <div className="flex items-center gap-2 text-sm text-[#4A6358]">
               {checking ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
@@ -239,7 +239,7 @@ export function TopUpModal({ isOpen, onClose, onSuccess }: TopUpModalProps) {
                 type="button"
                 onClick={performCheck}
                 disabled={checking}
-                className="flex-1 bg-green-600 hover:bg-green-700"
+                className="flex-1 bg-[#0B2E1F] hover:bg-[#0F5C36]"
               >
                 {checking ? (
                   <><Loader2 className="h-4 w-4 animate-spin mr-2" />Checking...</>
@@ -271,7 +271,7 @@ export function TopUpModal({ isOpen, onClose, onSuccess }: TopUpModalProps) {
               onValueChange={(value) => setFormData({ ...formData, paymentMethodId: value })}
             >
               <SelectTrigger className={`w-full ${
-                paymentMethods.find(m => m.id === formData.paymentMethodId)?.name === "MOBILE_MONEY" ? "text-green-600" :
+                paymentMethods.find(m => m.id === formData.paymentMethodId)?.name === "MOBILE_MONEY" ? "text-[#007A35]" :
                 paymentMethods.find(m => m.id === formData.paymentMethodId)?.name === "CARD" ? "text-purple-600" : ""
               }`}>
                 <SelectValue placeholder="Select payment method" />
@@ -280,9 +280,9 @@ export function TopUpModal({ isOpen, onClose, onSuccess }: TopUpModalProps) {
                 {paymentMethods.map((method) => (
                   <SelectItem key={method.id} value={method.id}>
                     <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${
-                      method.name === 'MOBILE_MONEY' ? 'bg-green-100 text-green-800' :
+                      method.name === 'MOBILE_MONEY' ? 'bg-[#E3F3E8] text-[#0B2E1F]' :
                       method.name === 'CARD' ? 'bg-purple-100 text-purple-800' :
-                      'bg-gray-100 text-gray-800'
+                      'bg-[#F6F9F7] text-[#0B2E1F]'
                     }`}>
                       {method.name === 'MOBILE_MONEY' ? 'MoMo' : 
                        method.name === 'CARD' ? 'Card' : method.description}

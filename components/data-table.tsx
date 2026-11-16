@@ -236,11 +236,11 @@ export function DataTable<TData, TValue>({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
           {title && (
             <div className="flex-1 min-w-0">
-              <h1 className="text-[16px] font-medium text-gray-800 ">
+              <h2 className="fb-display m-0 text-[20px] font-bold tracking-[-0.3px] text-[#0B2E1F] first-letter:uppercase">
                 {title}
-              </h1>
+              </h2>
               {description && (
-                <p className="text-gray-600 text-xs mt-1 line-clamp-2">
+                <p className="mt-1 line-clamp-2 text-[14px] text-[#4A6358]">
                   {description}
                 </p>
               )}
@@ -250,7 +250,7 @@ export function DataTable<TData, TValue>({
             {showAddButton && addButtonLabel && onAddButton && (
               <button
                 onClick={onAddButton}
-                className="bg-green-700 hover:bg-green-600 text-xs px-2 sm:px-3 py-2 text-white rounded cursor-pointer flex items-center gap-1 sm:gap-2 whitespace-nowrap"
+                className="flex h-10 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full bg-[#0B2E1F] px-4 text-[14px] font-bold text-white hover:bg-[#0F5C36]"
               >
                 <Plus className="h-3 w-3 sm:h-4 sm:w-4" />
                 <span className=" ">{addButtonLabel}</span>
@@ -260,7 +260,7 @@ export function DataTable<TData, TValue>({
             {showExport && (
               <button
                 onClick={onExport}
-                className="flex items-center bg-green-700 hover:bg-green-600 text-xs cursor-pointer px-2 sm:px-3 py-2  text-white rounded gap-1 sm:gap-2 whitespace-nowrap"
+                className="flex h-10 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-[#DCE6DF] bg-white px-4 text-[14px] font-bold text-[#0B2E1F] hover:border-[#00A43A]"
               >
                 <Download className="h-3 w-3" />
                 <span className="">Export</span>
@@ -280,7 +280,7 @@ export function DataTable<TData, TValue>({
           {showColumnVisibility && (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button className="flex items-center justify-between bg-white rounded border-2 border-green-500 px-2 sm:px-3 py-1 text-xs sm:text-sm text-gray-900 hover:bg-gray-200 whitespace-nowrap min-w-0">
+                <Button className="flex h-10 min-w-0 items-center justify-between gap-1.5 whitespace-nowrap rounded-full border border-[#DCE6DF] bg-white px-4 text-[14px] font-bold text-[#0B2E1F] hover:border-[#00A43A] hover:bg-white">
                   <span className="">Columns</span>
                   <ChevronDown className="ml-1 sm:ml-2 h-3 w-3 sm:h-4 sm:w-4" />
                 </Button>
@@ -312,7 +312,7 @@ export function DataTable<TData, TValue>({
         {/* Loading bar */}
         {isLoading && (
           <div className="absolute top-0 left-0 right-0 h-1 bg-gray-200 overflow-hidden z-10">
-            <div className="h-full bg-green-600 animate-[loading_1s_ease-in-out_infinite]" 
+            <div className="h-full bg-[#0B2E1F] animate-[loading_1s_ease-in-out_infinite]" 
                  style={{
                    width: '30%',
                    animation: 'loading 1s ease-in-out infinite'
@@ -351,7 +351,7 @@ export function DataTable<TData, TValue>({
                     {columns.map((_, colIndex) => (
                       <TableCell
                         key={colIndex}
-                        className="text-xs py-4 text-gray-800 whitespace-nowrap"
+                        className="text-xs py-4 text-[#0B2E1F] whitespace-nowrap"
                       >
                         <Skeleton className="h-4 w-full" />
                       </TableCell>
@@ -363,12 +363,12 @@ export function DataTable<TData, TValue>({
                   <TableRow
                     key={row.id}
                     data-state={row.getIsSelected() && "selected"}
-                    className="hover:bg-green-50 text-[13px]"
+                    className="text-[13px] hover:bg-[#F6F9F7]"
                   >
                     {row.getVisibleCells().map((cell) => (
                       <TableCell
                         key={cell.id}
-                        className="text-xs text-gray-800 whitespace-nowrap"
+                        className="text-xs text-[#0B2E1F] whitespace-nowrap"
                       >
                         {flexRender(
                           cell.column.columnDef.cell,
@@ -384,9 +384,9 @@ export function DataTable<TData, TValue>({
                       colSpan={columns.length}
                       className="h-24 text-center"
                     >
-                      <div className="flex flex-col items-center justify-center py-8 text-gray-500">
+                      <div className="flex flex-col items-center justify-center py-8 text-[#4A6358]">
                         <svg
-                          className="w-12 h-12 mb-2 text-gray-400"
+                          className="w-12 h-12 mb-2 text-[#7A8E83]"
                           fill="none"
                           stroke="currentColor"
                           viewBox="0 0 24 24"
@@ -427,11 +427,11 @@ export function DataTable<TData, TValue>({
                 className={`p-1 rounded ${
                   pagination
                     ? pagination.page > 1
-                      ? "text-gray-900 hover:bg-gray-100"
-                      : "text-gray-400 cursor-not-allowed"
+                      ? "text-[#0B2E1F] hover:bg-[#F6F9F7]"
+                      : "text-[#7A8E83] cursor-not-allowed"
                     : table.getCanPreviousPage()
-                    ? "text-gray-900 hover:bg-gray-100"
-                    : "text-gray-400 cursor-not-allowed"
+                    ? "text-[#0B2E1F] hover:bg-[#F6F9F7]"
+                    : "text-[#7A8E83] cursor-not-allowed"
                 }`}
               >
                 <ChevronsLeft className="h-6 w-6" />
@@ -446,8 +446,8 @@ export function DataTable<TData, TValue>({
                     onClick={() => handlePageChange(pageNumber)}
                     className={`px-3 sm:px-2 py-1 text-xs rounded ${
                       currentPage === pageNumber
-                        ? "bg-green-700 hover:bg-green-800 text-white"
-                        : "bg-white hover:bg-gray-100 text-gray-900"
+                        ? "bg-[#0B2E1F] hover:bg-[#0F5C36] text-white"
+                        : "bg-white hover:bg-[#F6F9F7] text-[#0B2E1F]"
                     }`}
                   >
                     {pageNumber}
@@ -472,11 +472,11 @@ export function DataTable<TData, TValue>({
                 className={`p-1 rounded ${
                   pagination
                     ? pagination.page < pagination.totalPages
-                      ? "text-gray-900 hover:bg-gray-100"
-                      : "text-gray-400 cursor-not-allowed"
+                      ? "text-[#0B2E1F] hover:bg-[#F6F9F7]"
+                      : "text-[#7A8E83] cursor-not-allowed"
                     : table.getCanNextPage()
-                    ? "text-gray-900 hover:bg-gray-100"
-                    : "text-gray-400 cursor-not-allowed"
+                    ? "text-[#0B2E1F] hover:bg-[#F6F9F7]"
+                    : "text-[#7A8E83] cursor-not-allowed"
                 }`}
               >
                 <ChevronsRight className="h-6 w-6" />
@@ -509,7 +509,7 @@ export function DataTable<TData, TValue>({
                   ))}
                 </SelectContent>
               </Select>
-              <span className="hidden sm:inline text-xs text-gray-900">
+              <span className="hidden sm:inline text-xs text-[#0B2E1F]">
                 rows per page
               </span>
             </div>

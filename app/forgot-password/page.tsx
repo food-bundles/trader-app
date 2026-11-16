@@ -32,30 +32,27 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="bg-white">
-      <div className="md:h-32 h-20 mt-12 w-full flex items-center justify-center bg-gray-100">
-        <h1 className="text-2xl font-bold text-black">Forgot Password</h1>
-      </div>
-      
-      <div className="flex items-center justify-center py-6 px-6 lg:px-8">
-        <div className="w-full max-w-md bg-white p-8 shadow">
+    <div className="flex min-h-screen items-center justify-center bg-[#F6F9F7] px-4 py-10 sm:px-8">
+      <div>
+        <div className="w-full max-w-md rounded-[24px] bg-white p-7 shadow-[0_40px_80px_-30px_#0B2E1F66] sm:p-10">
+          <p className="m-0 mb-2 text-[13px] font-bold uppercase tracking-[1.4px] text-[#00A43A]">Trader portal</p>
           {error && (
-            <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 text-sm mb-4">
+            <div className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
               {error}
             </div>
           )}
 
           {message && (
-            <div className="bg-green-50 border border-green-200 text-green-700 px-4 py-3 text-sm mb-4">
+            <div className="mb-4 rounded-xl border border-[#BFE6CB] bg-[#EFFAF3] px-4 py-3 text-sm text-[#007A35]">
               {message}
             </div>
           )}
 
-          <h2 className="text-[18px] font-bold text-gray-900 mb-4">
+          <h1 className="fb-display m-0 text-[28px] font-bold tracking-[-0.6px] text-[#0B2E1F]">
             Reset your password
-          </h2>
-          
-          <p className="text-[14px] text-gray-600 mb-6">
+          </h1>
+
+          <p className="m-0 mb-6 mt-1 text-[15px] text-[#4A6358]">
             Enter your email address and we&#39;ll send you a link to reset your password.
           </p>
 
@@ -67,7 +64,8 @@ export default function ForgotPasswordPage() {
                   placeholder="Enter your email address"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="h-10 text-[13px] border-gray-300 focus:border-green-500 focus:ring-green-500 text-gray-900"
+                  aria-label="Email address"
+                  className="h-12 rounded-xl border-[#DCE6DF] px-4 text-[15px] text-[#0B2E1F] focus-visible:border-[#00A43A] focus-visible:ring-2 focus-visible:ring-[#00A43A]/25"
                   disabled={isLoading}
                   required
                 />
@@ -75,16 +73,16 @@ export default function ForgotPasswordPage() {
 
               <button
                 type="submit"
-                className="w-full h-10 bg-green-700 hover:bg-green-800 text-white text-[14px] font-medium flex items-center justify-center gap-2"
+                className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#0B2E1F] text-[16px] font-bold text-white transition-colors hover:bg-[#0F5C36] disabled:opacity-60 cursor-pointer"
                 disabled={isLoading}
               >
                 {isLoading && <Loader2 className="h-4 w-4 animate-spin" />}
-                {isLoading ? "Sending..." : "Send Reset Link"}
+                {isLoading ? "Sending…" : "Send reset link"}
               </button>
             </form>
           ) : (
             <div className="text-center">
-              <p className="text-[14px] text-gray-600 mb-4">
+              <p className="text-[14px] text-[#4A6358] mb-4">
                 Check your email for the password reset link.
               </p>
             </div>
@@ -93,9 +91,9 @@ export default function ForgotPasswordPage() {
           <div className="mt-6 text-center">
             <Link
               href="/login"
-              className="text-green-600 hover:text-green-700 text-[13px] font-medium"
+              className="text-[14px] font-bold text-[#007A35] hover:text-[#0B2E1F]"
             >
-              Back to Sign In
+              Back to sign in
             </Link>
           </div>
         </div>

@@ -34,10 +34,10 @@ export function WithdrawRequests() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case "COMPLETED": return "text-green-600 bg-green-50";
+      case "COMPLETED": return "text-[#007A35] bg-[#EFFAF3]";
       case "APPROVED": return "text-blue-600 bg-blue-50";
       case "PENDING": return "text-yellow-600 bg-yellow-50";
-      default: return "text-gray-600 bg-gray-50";
+      default: return "text-[#4A6358] bg-[#F6F9F7]";
     }
   };
 
@@ -107,16 +107,16 @@ export function WithdrawRequests() {
                 <div className="flex items-start gap-3 pr-24">
                   <div>
                     <p className="text-sm font-medium">{Math.abs(req.amount).toLocaleString()} RWF</p>
-                    <p className="text-xs text-gray-500">{req.withdrawType} • {req.paymentMethod}</p>
-                    <p className="text-xs text-gray-500">{req.accountNumber} - {req.accountName}</p>
-                    <p className="text-xs text-gray-400">{formatDateTime(req.createdAt)}</p>
+                    <p className="text-xs text-[#4A6358]">{req.withdrawType} • {req.paymentMethod}</p>
+                    <p className="text-xs text-[#4A6358]">{req.accountNumber} - {req.accountName}</p>
+                    <p className="text-xs text-[#7A8E83]">{formatDateTime(req.createdAt)}</p>
                   </div>
                 </div>
               </div>
             ))}
           </div>
         ) : (
-          <div className="text-center py-8 text-gray-500">
+          <div className="text-center py-8 text-[#4A6358]">
             <p>No withdrawal requests yet</p>
           </div>
         )}

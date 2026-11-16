@@ -80,12 +80,12 @@ export function RoleSwitchMenu() {
 
   if (!others.length && !actAs.length) return null;
   const row =
-    "w-full flex items-center px-3 py-2 text-xs text-green-100 transition-colors hover:bg-green-700 hover:text-white disabled:opacity-50";
+    "flex min-h-10 w-full items-center px-3 text-[14px] text-[#0B2E1F] transition-colors hover:bg-[#F6F9F7] disabled:opacity-50 cursor-pointer";
   const icon = (role: string, Icon: typeof ArrowLeftRight) =>
     switching === role ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Icon className="mr-2 h-4 w-4" />;
 
   return (
-    <div className="border-b border-green-600 py-1">
+    <div className="border-b border-[#DCE6DF] py-1">
       {others.map((r) => (
         <button key={r.role} type="button" disabled={!!switching} onClick={() => switchTo(r.role)} className={row}>
           {icon(r.role, ArrowLeftRight)}
@@ -93,7 +93,7 @@ export function RoleSwitchMenu() {
         </button>
       ))}
       {actAs.length > 0 && (
-        <p className="m-0 px-3 pt-2 text-[10px] font-bold uppercase tracking-wider text-green-300">Open as a real user</p>
+        <p className="m-0 px-3 pt-2 text-[11px] font-bold uppercase tracking-[1px] text-[#4A6358]">Open as a real user</p>
       )}
       {actAs.map((r) => (
         <button key={r.role} type="button" disabled={!!switching} onClick={() => switchTo(r.role)} className={row}>
@@ -102,12 +102,12 @@ export function RoleSwitchMenu() {
         </button>
       ))}
       {mine.length > 1 && (
-        <label className="flex flex-col gap-1 px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-green-300">
+        <label className="flex flex-col gap-1 px-3 py-2 text-[11px] font-bold uppercase tracking-[1px] text-[#4A6358]">
           Account opened at login
           <select
             value={defaultRole}
             onChange={(e) => saveDefault(e.target.value)}
-            className="rounded-md border border-green-600 bg-green-900 px-2 py-1.5 text-xs font-normal normal-case tracking-normal text-green-50"
+            className="h-9 rounded-lg border border-[#DCE6DF] bg-white px-2 text-[13px] font-normal normal-case tracking-normal text-[#0B2E1F]"
           >
             <option value="">The one I used last</option>
             {mine.map((r) => (

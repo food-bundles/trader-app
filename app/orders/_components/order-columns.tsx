@@ -21,7 +21,7 @@ interface OrderColumnsProps {
 const getStatusColor = (status: string) => {
   switch (status) {
     case "CONFIRMED":
-      return "bg-green-100 text-green-800";
+      return "bg-[#E3F3E8] text-[#0B2E1F]";
     case "PENDING":
       return "bg-yellow-100 text-yellow-800";
     case "CANCELLED":
@@ -29,7 +29,7 @@ const getStatusColor = (status: string) => {
     case "DELIVERED":
       return "bg-blue-100 text-blue-800";
     default:
-      return "bg-gray-100 text-gray-800";
+      return "bg-[#F6F9F7] text-[#0B2E1F]";
   }
 };
 
@@ -52,7 +52,7 @@ export const createOrderColumns = ({
     cell: ({ row }) => {
       const index = row.index;
       return (
-        <span className="text-xs font-bold text-gray-900">
+        <span className="text-xs font-bold text-[#0B2E1F]">
           {(currentPage - 1) * pageSize + index + 1}
         </span>
       );
@@ -72,7 +72,7 @@ export const createOrderColumns = ({
       const restaurant = row.original.restaurant;
       return (
         <div className="flex items-center gap-2">
-          <span className="text-xs font-bold text-gray-900">{restaurant.name}</span>
+          <span className="text-xs font-bold text-[#0B2E1F]">{restaurant.name}</span>
         </div>
       );
     },
@@ -82,7 +82,7 @@ export const createOrderColumns = ({
     header: "order Amount",
     cell: ({ row }) => (
       <div className="flex items-center gap-1">
-        <span className="text-xs font-bold text-green-600">
+        <span className="text-xs font-bold text-[#007A35]">
           {row.original.totalAmount.toLocaleString()} RWF
         </span>
       </div>
@@ -99,7 +99,7 @@ export const createOrderColumns = ({
           <p className="text-xs text-blue-600">{voucher.discountPercentage}% Off</p>
         </div>
       ) : (
-        <span className="text-xs text-gray-500">No Voucher</span>
+        <span className="text-xs text-[#4A6358]">No Voucher</span>
       );
     },
   },
@@ -117,7 +117,7 @@ export const createOrderColumns = ({
     header: "Order Date",
     cell: ({ row }) => (
       <div className="flex items-center gap-1">
-        <span className="text-xs text-gray-900">
+        <span className="text-xs text-[#0B2E1F]">
           {formatDate(row.original.createdAt)}
         </span>
       </div>

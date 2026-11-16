@@ -28,9 +28,6 @@ import { useSearchParams } from "next/navigation";
 import { setToken } from "./hooks/axiosClient";
 import Image from "next/image";
 
-const FOOD_BUNDLES_LOGO =
-  "https://res.cloudinary.com/dzxyelclu/image/upload/v1760111270/Food_bundle_logo_cfsnsw.png";
-
 function TokenHandler() {
   const searchParams = useSearchParams();
 
@@ -63,15 +60,17 @@ function TraderWalletCard({
 
   return (
     <div className="space-y-4">
-      <div className="relative min-h-[258px] w-full overflow-hidden rounded-[26px] bg-gradient-to-br from-emerald-600 via-emerald-800 to-green-950 p-6 text-white shadow-2xl sm:p-8">
+      <div className="relative min-h-[258px] w-full overflow-hidden rounded-[26px] bg-gradient-to-br from-[#0F7A3E] via-[#0B4D2C] to-[#0B2E1F] p-6 text-white shadow-2xl sm:p-8">
         <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-white/10" />
         <div className="absolute -bottom-28 right-16 h-72 w-72 rounded-full border border-white/10" />
         <div className="absolute -bottom-24 -left-20 h-52 w-52 rounded-full bg-white/5" />
         <div className="relative flex items-start justify-between gap-4">
           <div className="flex items-center gap-3">
-            <Image src={FOOD_BUNDLES_LOGO} alt="Food Bundles Logo" width={38} height={38} className="rounded-full bg-white object-cover" crossOrigin="anonymous" />
+            <span className="flex h-[38px] w-[38px] items-center justify-center rounded-full bg-white">
+              <Image src="/food-bundles-logo.png" alt="Food Bundles" width={26} height={26} className="h-[26px] w-auto" />
+            </span>
             <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.24em]">Food Bundles</p>
+              <p className="fb-display text-sm font-bold uppercase tracking-[0.24em]">Food Bundles</p>
               <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-white/60">Trader Wallet</p>
             </div>
           </div>
@@ -87,7 +86,7 @@ function TraderWalletCard({
         <div className="relative mt-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="text-[10px] uppercase tracking-[0.2em] text-white/60">Available Balance</p>
-            <p className="mt-2 font-mono text-3xl font-bold tracking-wide sm:text-4xl">{wallet.availableBalance.toLocaleString()}<span className="ml-2 text-base font-normal text-white/65">{wallet.currency}</span></p>
+            <p className="fb-display mt-2 text-3xl font-bold tracking-[-0.5px] sm:text-4xl">{wallet.availableBalance.toLocaleString()}<span className="ml-2 text-base font-normal text-white/65">{wallet.currency}</span></p>
           </div>
           <div className="grid grid-cols-2 gap-x-8 gap-y-3 text-right sm:grid-cols-3">
             <div><p className="text-[9px] uppercase tracking-wider text-white/55">Current</p><p className="mt-1 text-sm font-semibold">{wallet.balance.toLocaleString()} {wallet.currency}</p></div>
@@ -102,8 +101,8 @@ function TraderWalletCard({
         </div>
       </div>
       <div className="flex gap-3">
-        <Button onClick={onTopUp} className="flex-1 bg-green-600 hover:bg-green-700"><Plus className="mr-2 h-4 w-4" />Top Up Wallet</Button>
-        <Button variant="outline" className="flex-1" onClick={onWithdraw}><ArrowDownRight className="mr-2 h-4 w-4" />Withdraw</Button>
+        <Button size="lg" onClick={onTopUp} className="flex-1"><Plus className="mr-1 h-4 w-4" />Top up wallet</Button>
+        <Button size="lg" variant="outline" className="flex-1" onClick={onWithdraw}><ArrowDownRight className="mr-1 h-4 w-4" />Withdraw</Button>
       </div>
     </div>
   );
@@ -243,7 +242,7 @@ export default function TraderDashboardPage() {
             <CardHeader><Skeleton className="h-5 w-24" /></CardHeader>
             <CardContent className="space-y-4">
               {[...Array(3)].map((_, index) => (
-                <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                <div key={index} className="flex items-center justify-between p-3 bg-[#F6F9F7] rounded-lg">
                   <Skeleton className="h-4 w-24" />
                   <Skeleton className="h-4 w-16" />
                 </div>
@@ -268,22 +267,17 @@ export default function TraderDashboardPage() {
       <Suspense fallback={null}>
         <TokenHandler />
       </Suspense>
-      <div className="p-2">
-      <div className="mb-4 flex items-start justify-between">
-        <div>
-          <h1 className="text-lg font-bold text-gray-900">
-            Digital Food Store Dashboard
-          </h1>
-          <p className="text-gray-600 text-sm">
-            Overview of your Digital Food Store activities and performance
-          </p>
-        </div>
+      <div className="px-4 pb-6 sm:px-6">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <p className="m-0 text-[15px] text-[#4A6358]">
+          Your wallet, the credit you give customers and the commission you earn.
+        </p>
         {delegationStatus === "APPROVED" && (
           <Link href="/settings/manage">
-            <Button className="relative bg-green-600 hover:bg-green-700 flex items-center gap-2 cursor-pointer shadow-lg">
+            <Button className="relative flex items-center gap-2">
               <span className="absolute -top-1 -right-1 flex h-3 w-3">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00D048] opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-3 w-3 bg-[#00A43A]"></span>
               </span>
               Accept Delegation
               <CircleCheckBig />
@@ -296,11 +290,11 @@ export default function TraderDashboardPage() {
       {!wallet ? (
         <Card className="mb-4">
           <CardHeader className="text-center">
-            <div className="mx-auto w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4">
-              <Wallet className="h-8 w-8 text-blue-600" />
+            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#E3F3E8]">
+              <Wallet className="h-8 w-8 text-[#007A35]" />
             </div>
             <CardTitle>Create Your Wallet</CardTitle>
-            <p className="text-gray-600">
+            <p className="text-[#4A6358]">
               You need to create a wallet to start managing your funds
             </p>
           </CardHeader>
@@ -308,7 +302,7 @@ export default function TraderDashboardPage() {
             <Button
               onClick={createWallet}
               disabled={creating}
-              className="bg-green-600 hover:bg-green-700"
+              className="bg-[#0B2E1F] hover:bg-[#0F5C36]"
             >
               {creating ? "Creating..." : "Create Wallet"}
             </Button>
@@ -330,45 +324,30 @@ export default function TraderDashboardPage() {
           {/* Commission Stats */}
           <Card>
             <CardHeader>
-              <CardTitle className="text-sm">Commission Overview</CardTitle>
+              <CardTitle className="text-[18px]">Commission</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-4 pt-0">
-              <div className="flex gap-4">
-                <div className="flex flex-col items-center justify-center">
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs">Commission Rate</span>
-                  </div>
-                  <span className="font-semibold text-green-600">
-                    {wallet?.commission || 0}%
-                  </span>
+            <CardContent className="space-y-3 pt-0">
+              <div className="grid grid-cols-2 gap-2.5">
+                <div className="rounded-xl bg-[#F6F9F7] p-3.5">
+                  <p className="m-0 text-[12px] font-bold uppercase tracking-[0.6px] text-[#4A6358]">Rate</p>
+                  <p className="fb-display m-0 mt-1 text-[24px] font-bold text-[#0B2E1F]">{wallet?.commission || 0}%</p>
                 </div>
-
-                <div className="flex flex-col items-center justify-center">
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs">Orders Processed</span>
-                  </div>
-                  <span className="font-semibold text-yellow-600">
-                    {wallet?.totalVouchersCount || 0}
-                  </span>
+                <div className="rounded-xl bg-[#F6F9F7] p-3.5">
+                  <p className="m-0 text-[12px] font-bold uppercase tracking-[0.6px] text-[#4A6358]">Orders</p>
+                  <p className="fb-display m-0 mt-1 text-[24px] font-bold text-[#0B2E1F]">{wallet?.totalVouchersCount || 0}</p>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between p-3 bg-green-50 rounded-lg">
-                <div className="flex items-center gap-2">
-                  <span className="text-xs">Total Commission</span>
-                </div>
-                <span className="font-semibold text-sm text-green-600">
+              <div className="flex items-center justify-between rounded-xl bg-[#EFFAF3] px-4 py-3">
+                <span className="text-[14px] text-[#2E4A3B]">Total commission</span>
+                <span className="text-[15px] font-bold text-[#007A35]">
                   {(wallet?.commissionEarned || 0).toLocaleString()} RWF
                 </span>
               </div>
 
-              <div className="flex items-center justify-between p-3 bg-yellow-50 rounded-lg">
-                <div className="flex items-center gap-2">
-                  <span className="text-xs">Pending commission</span>
-                </div>
-                <span className="font-semibold text-sm text-yellow-600">
-                  *** RWF
-                </span>
+              <div className="flex items-center justify-between rounded-xl bg-[#FFF4DD] px-4 py-3">
+                <span className="text-[14px] text-[#2E4A3B]">Pending commission</span>
+                <span className="text-[15px] font-bold text-[#9A6400]">*** RWF</span>
               </div>
             </CardContent>
           </Card>
@@ -380,9 +359,7 @@ export default function TraderDashboardPage() {
 
         <Card className="lg:col-span-2 h-96">
           <CardHeader className="py-3">
-            <CardTitle className="text-sm font-normal">
-              Account Transactions
-            </CardTitle>
+            <CardTitle className="text-[18px]">Account transactions</CardTitle>
           </CardHeader>
           <CardContent className="h-full flex flex-col pt-0">
             <div
@@ -411,29 +388,29 @@ export default function TraderDashboardPage() {
                   {transactions.map((tx) => (
                     <div
                       key={tx.id}
-                      className="flex items-center justify-between p-4 border-b hover:bg-gray-100 transition-colors"
+                      className="flex items-center justify-between p-4 border-b hover:bg-[#F6F9F7] transition-colors"
                     >
                       <div className="flex items-start gap-3">
                         <div
                           className={`p-2 rounded-full ${
-                            tx.amount > 0 ? "bg-green-100" : "bg-red-100"
+                            tx.amount > 0 ? "bg-[#E3F3E8]" : "bg-red-100"
                           }`}
                         >
                           {tx.amount > 0 ? (
-                            <ArrowUpRight className="h-4 w-4 text-green-600" />
+                            <ArrowUpRight className="h-4 w-4 text-[#007A35]" />
                           ) : (
                             <ArrowDownRight className="h-4 w-4 text-red-600" />
                           )}
                         </div>
                         <div>
-                          <p className="text-sm font-medium text-gray-800">
+                          <p className="text-sm font-medium text-[#0B2E1F]">
                             {getReadableTransactionText(tx)}
                           </p>
                           <div className="flex mt-1 gap-4">
-                            <p className="text-xs text-gray-500">
+                            <p className="text-xs text-[#4A6358]">
                               {formatDateTime(tx.createdAt)}
                             </p>
-                            <p className="text-xs text-gray-500 capitalize">
+                            <p className="text-xs text-[#4A6358] capitalize">
                               {tx.status.toLowerCase()}
                             </p>
                           </div>
@@ -443,8 +420,8 @@ export default function TraderDashboardPage() {
                   ))}
                 </div>
               ) : (
-                <div className="text-center py-8 text-gray-500">
-                  <Wallet className="h-12 w-12 mx-auto mb-4 text-gray-300" />
+                <div className="text-center py-8 text-[#4A6358]">
+                  <Wallet className="h-12 w-12 mx-auto mb-4 text-[#C5D1C6]" />
                   <p>No transactions yet</p>
                 </div>
               )}
@@ -453,7 +430,7 @@ export default function TraderDashboardPage() {
             {/* Pagination */}
             {transactionsPagination.totalPages > 1 && (
               <div className="flex items-center justify-between pt-4 border-t mt-4">
-                <div className="text-sm text-gray-500">
+                <div className="text-sm text-[#4A6358]">
                   Showing{" "}
                   {(transactionsPagination.page - 1) *
                     transactionsPagination.limit +
@@ -478,7 +455,7 @@ export default function TraderDashboardPage() {
                   >
                     Previous
                   </Button>
-                  <span className="text-sm px-3 py-1 bg-gray-100 rounded">
+                  <span className="text-sm px-3 py-1 bg-[#F6F9F7] rounded">
                     {transactionsPagination.page} of{" "}
                     {transactionsPagination.totalPages}
                   </span>

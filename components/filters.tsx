@@ -74,12 +74,12 @@ export function TableFilters({ filters, className, showColumnToggle = false, onC
       case "search":
         return (
           <div key={filter.key} className="w-full sm:w-auto sm:flex-1 md:flex-1 lg:flex-1 relative">
-            <Search className="absolute left-2 sm:left-3 top-1/2 h-3 w-3 sm:h-4 sm:w-4 -translate-y-1/2 text-gray-500" />
+            <Search className="absolute left-2 sm:left-3 top-1/2 h-3 w-3 sm:h-4 sm:w-4 -translate-y-1/2 text-[#4A6358]" />
             <Input
               placeholder={filter.placeholder || `Search ${filter.label.toLowerCase()}...`}
               value={(filter.value as string) || ""}
               onChange={(e) => filter.onChange?.(e.target.value)}
-              className="pl-8 sm:pl-10 h-8 sm:h-9 text-xs sm:text-sm border-gray-300 focus:border-green-500 focus:ring-green-500"
+              className="pl-8 sm:pl-10 h-8 sm:h-9 text-xs sm:text-sm border-[#DCE6DF] focus:border-[#00A43A] focus:ring-[#00A43A]"
             />
           </div>
         );
@@ -91,7 +91,7 @@ export function TableFilters({ filters, className, showColumnToggle = false, onC
               <DropdownMenuTrigger asChild>
                 <Button
                   variant="outline"
-                  className="w-full justify-between h-8 sm:h-9 px-2 sm:px-3 md:px-4 text-xs sm:text-sm border-gray-300 hover:border-gray-400"
+                  className="w-full justify-between h-8 sm:h-9 px-2 sm:px-3 md:px-4 text-xs sm:text-sm border-[#DCE6DF] hover:border-gray-400"
                 >
                   <span className="truncate">
                     {filter.options?.find((option) => option.value === filter.value)?.label || filter.label}
@@ -122,7 +122,7 @@ export function TableFilters({ filters, className, showColumnToggle = false, onC
                 <Button
                   variant="outline"
                   className={cn(
-                    "w-full justify-between h-8 sm:h-9 px-2 sm:px-3 md:px-4 text-xs sm:text-sm border-gray-300 hover:border-gray-400",
+                    "w-full justify-between h-8 sm:h-9 px-2 sm:px-3 md:px-4 text-xs sm:text-sm border-[#DCE6DF] hover:border-gray-400",
                     !filter.value && "text-muted-foreground"
                   )}
                 >
@@ -171,7 +171,7 @@ export function TableFilters({ filters, className, showColumnToggle = false, onC
                 <Button
                   variant="outline"
                   className={cn(
-                    "w-full justify-between h-9 border-gray-300 hover:border-gray-400",
+                    "w-full justify-between h-9 border-[#DCE6DF] hover:border-gray-400",
                     !filter.value?.from && !filter.value?.to && "text-muted-foreground"
                   )}
                 >
@@ -246,7 +246,7 @@ export function TableFilters({ filters, className, showColumnToggle = false, onC
         <Button
           onClick={onColumnToggle}
           variant="outline"
-          className="w-full sm:w-auto h-8 sm:h-9 px-2 sm:px-3 text-xs sm:text-sm border-gray-300 hover:border-gray-400"
+          className="w-full sm:w-auto h-8 sm:h-9 px-2 sm:px-3 text-xs sm:text-sm border-[#DCE6DF] hover:border-gray-400"
         >
           Columns
         </Button>

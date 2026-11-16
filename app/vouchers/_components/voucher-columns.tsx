@@ -37,7 +37,7 @@ export const createVoucherColumns = ({
     cell: ({ row }) => {
       const isExpired = row.original.status === "EXPIRED";
       return (
-        <span className={`text-xs ${isExpired ? "line-through text-gray-400" : ""}`}>
+        <span className={`text-xs ${isExpired ? "line-through text-[#7A8E83]" : ""}`}>
           {row.original.creditLimit.toLocaleString()} {row.original.currency}
         </span>
       );
@@ -47,7 +47,7 @@ export const createVoucherColumns = ({
     accessorKey: "usedAmount",
     header: "Used Amount",
     cell: ({ row }) => (
-      <span className="text-xs font-bold text-green-600">
+      <span className="text-xs font-bold text-[#007A35]">
         {row.original.usedCredit}
       </span>
     ),
@@ -56,7 +56,7 @@ export const createVoucherColumns = ({
     accessorKey: "restaurant",
     header: "Restaurant",
     cell: ({ row }) => (
-      <span className="text-xs text-gray-900">
+      <span className="text-xs text-[#0B2E1F]">
         {row.original.restaurant.name}
       </span>
     ),
@@ -65,7 +65,7 @@ export const createVoucherColumns = ({
     accessorKey: "repaymentDays",
     header: "Repayment Days",
     cell: ({ row }) => (
-      <span className="text-xs text-gray-700">
+      <span className="text-xs text-[#2E4A3B]">
         {row.original.repaymentDays} days
       </span>
     ),
@@ -74,7 +74,7 @@ export const createVoucherColumns = ({
     accessorKey: "loan.repaymentDueDate",
     header: "Repayment Date",
     cell: ({ row }: any) => (
-      <span className="text-xs text-gray-700">
+      <span className="text-xs text-[#2E4A3B]">
         {formatDateTime(row.original.loan.repaymentDueDate)}
       </span>
     ),
@@ -90,7 +90,7 @@ export const createVoucherColumns = ({
       return (
         <div className="text-xs">
           <span
-            className={isUsed ? "text-green-600 font-medium" : "text-gray-500"}
+            className={isUsed ? "text-[#007A35] font-medium" : "text-[#4A6358]"}
           >
             {commission.toLocaleString()} {row.original.currency}
           </span>

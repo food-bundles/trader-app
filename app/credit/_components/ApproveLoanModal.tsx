@@ -64,22 +64,22 @@ export function ApproveLoanModal({ isOpen, onClose, loan, onSuccess }: ApproveLo
         </DialogHeader>
 
         <div className="py-4 space-y-4">
-          <p className="text-sm text-gray-700">
+          <p className="text-sm text-[#2E4A3B]">
             You are going to approve loan of {approvedAmount.toLocaleString()} RWF and your balance will be decreased.
           </p>
 
-          <div className="bg-gray-50 rounded-lg p-3 text-sm space-y-1">
+          <div className="bg-[#F6F9F7] rounded-lg p-3 text-sm space-y-1">
             <div className="flex justify-between">
-              <span className="text-gray-500">RRN</span>
+              <span className="text-[#4A6358]">RRN</span>
               <span className="font-mono text-xs">{loan.rrn}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-500">Requested</span>
+              <span className="text-[#4A6358]">Requested</span>
               <span className="font-medium">{loan.requestedAmount.toLocaleString()} RWF</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-500">Approved ({approvalPercentage || 100}%)</span>
-              <span className="font-medium text-green-700">{approvedAmount.toLocaleString()} RWF</span>
+              <span className="text-[#4A6358]">Approved ({approvalPercentage || 100}%)</span>
+              <span className="font-medium text-[#007A35]">{approvedAmount.toLocaleString()} RWF</span>
             </div>
           </div>
 
@@ -108,7 +108,7 @@ export function ApproveLoanModal({ isOpen, onClose, loan, onSuccess }: ApproveLo
           <Button variant="outline" onClick={onClose} disabled={loading} className="flex-1">
             Cancel
           </Button>
-          <Button onClick={handleSubmit} disabled={loading || !approvalPercentage} className="flex-1 bg-green-600 hover:bg-green-700">
+          <Button onClick={handleSubmit} disabled={loading || !approvalPercentage} className="flex-1 bg-[#0B2E1F] hover:bg-[#0F5C36]">
             {loading ? "Approving..." : "Approve"}
           </Button>
         </div>

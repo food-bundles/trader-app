@@ -139,7 +139,7 @@ interface SkeletonBlockProps {
 function SkeletonBlock({ className = "" }: SkeletonBlockProps): JSX.Element {
   return (
     <div
-      className={`bg-gray-100 rounded-lg ${className}`}
+      className={`bg-[#F6F9F7] rounded-lg ${className}`}
       style={{ animation: "skeletonPulse 1.6s ease-in-out infinite" }}
     />
   );
@@ -191,13 +191,13 @@ function BackupCodeChip({
       className={`group relative flex items-center justify-between gap-2 px-3 py-2 rounded-lg border font-mono text-xs transition-all duration-150 select-none
         ${
           used
-            ? "border-gray-200 bg-gray-50 text-gray-400 cursor-not-allowed line-through"
-            : "border-gray-200 bg-white text-gray-800 hover:border-green-400 hover:bg-green-50 cursor-pointer"
+            ? "border-[#DCE6DF] bg-[#F6F9F7] text-[#7A8E83] cursor-not-allowed line-through"
+            : "border-[#DCE6DF] bg-white text-[#0B2E1F] hover:border-green-400 hover:bg-green-50 cursor-pointer"
         }`}
     >
       <span className="tracking-wider">{code}</span>
       {!used && (
-        <span className="text-gray-400 group-hover:text-green-500 transition-colors">
+        <span className="text-[#7A8E83] group-hover:text-green-500 transition-colors">
           {copied ? <Check size={12} /> : <Copy size={12} />}
         </span>
       )}
@@ -270,7 +270,7 @@ function PinInput({
           disabled={disabled}
           aria-label={`Digit ${i + 1}`}
           className={`w-10 h-12 text-center text-lg font-mono font-semibold border-2 rounded-xl outline-none transition-all duration-150
-            ${error ? "border-red-400 bg-red-50 text-red-700" : "border-gray-200 focus:border-green-500 bg-white text-gray-900"}
+            ${error ? "border-red-400 bg-red-50 text-red-700" : "border-[#DCE6DF] focus:border-[#00A43A] bg-white text-[#0B2E1F]"}
             ${disabled ? "opacity-50 cursor-not-allowed" : ""}
           `}
         />
@@ -301,8 +301,8 @@ const ALERT_CONFIG: Record<
     icon: <Info size={14} />,
   },
   success: {
-    bg: "bg-green-50 border-green-200",
-    text: "text-green-700",
+    bg: "bg-[#EFFAF3] border-green-200",
+    text: "text-[#007A35]",
     icon: <CheckCircle2 size={14} />,
   },
 };
@@ -362,12 +362,12 @@ function SetupSteps({ step }: SetupStepsProps): JSX.Element {
             <div className="flex flex-col items-center gap-1">
               <div
                 className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold border-2 transition-all duration-300
-                  ${done ? "bg-green-500 border-green-500 text-white" : active ? "bg-white border-green-500 text-green-600" : "bg-white border-gray-200 text-gray-400"}`}
+                  ${done ? "bg-green-500 border-green-500 text-white" : active ? "bg-white border-green-500 text-[#007A35]" : "bg-white border-[#DCE6DF] text-[#7A8E83]"}`}
               >
                 {done ? <Check size={12} /> : i + 1}
               </div>
               <span
-                className={`text-[10px] font-medium whitespace-nowrap hidden sm:block ${active ? "text-green-600" : done ? "text-green-500" : "text-gray-400"}`}
+                className={`text-[10px] font-medium whitespace-nowrap hidden sm:block ${active ? "text-[#007A35]" : done ? "text-green-500" : "text-[#7A8E83]"}`}
               >
                 {label}
               </span>
@@ -569,12 +569,12 @@ export default function AuthenticatorManagement(): JSX.Element {
   /** Renders the green "Active" or grey "Inactive" pill badge. */
   const renderStatusBadge = (): JSX.Element =>
     status?.enabled ? (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-green-50 text-green-700 border border-green-200 rounded-full text-xs font-medium">
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#EFFAF3] text-[#007A35] border border-green-200 rounded-full text-xs font-medium">
         <span className="w-1.5 h-1.5 bg-green-500 rounded-full" />
         Active
       </span>
     ) : (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-gray-100 text-gray-500 border border-gray-200 rounded-full text-xs font-medium">
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#F6F9F7] text-[#4A6358] border border-[#DCE6DF] rounded-full text-xs font-medium">
         <span className="w-1.5 h-1.5 bg-gray-400 rounded-full" />
         Inactive
       </span>
@@ -589,7 +589,7 @@ export default function AuthenticatorManagement(): JSX.Element {
           setSetupData(null);
           setError("");
         }}
-        className="flex items-center gap-1 text-xs text-gray-500 hover:text-gray-800 transition-colors mb-2"
+        className="flex items-center gap-1 text-xs text-[#4A6358] hover:text-gray-800 transition-colors mb-2"
         aria-label="Cancel setup and go back"
       >
         <ArrowLeft size={14} /> Cancel
@@ -604,16 +604,16 @@ export default function AuthenticatorManagement(): JSX.Element {
           style={{ animation: "fadeSlideIn 0.3s ease" }}
         >
           <div className="text-center space-y-1">
-            <p className="text-sm font-semibold text-gray-900">
+            <p className="text-sm font-semibold text-[#0B2E1F]">
               Scan this QR Code
             </p>
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-[#4A6358]">
               Open Google Authenticator or any TOTP app and scan the code below.
             </p>
           </div>
 
           <div className="flex justify-center">
-            <div className="p-3 bg-white border-2 border-gray-200 rounded-2xl shadow-sm">
+            <div className="p-3 bg-white border-2 border-[#DCE6DF] rounded-2xl shadow-sm">
               {setupData?.qrCode ? (
                 <img
                   src={setupData.qrCode}
@@ -626,13 +626,13 @@ export default function AuthenticatorManagement(): JSX.Element {
             </div>
           </div>
 
-          <div className="border border-gray-200 rounded-xl p-3 bg-gray-50 space-y-1">
-            <p className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider">
+          <div className="border border-[#DCE6DF] rounded-xl p-3 bg-[#F6F9F7] space-y-1">
+            <p className="text-[10px] font-semibold text-[#4A6358] uppercase tracking-wider">
               Manual Entry Key
             </p>
             <div className="flex items-center gap-2">
               <code
-                className={`flex-1 text-xs font-mono text-gray-800 tracking-widest break-all transition-all ${
+                className={`flex-1 text-xs font-mono text-[#0B2E1F] tracking-widest break-all transition-all ${
                   !secretVisible ? "blur-[4px] select-none" : ""
                 }`}
               >
@@ -640,7 +640,7 @@ export default function AuthenticatorManagement(): JSX.Element {
               </code>
               <button
                 onClick={() => setSecretVisible((v) => !v)}
-                className="text-gray-400 hover:text-gray-700 transition-colors"
+                className="text-[#7A8E83] hover:text-gray-700 transition-colors"
                 aria-label={
                   secretVisible ? "Hide secret key" : "Show secret key"
                 }
@@ -666,10 +666,10 @@ export default function AuthenticatorManagement(): JSX.Element {
           style={{ animation: "fadeSlideIn 0.3s ease" }}
         >
           <div className="text-center space-y-1">
-            <p className="text-sm font-semibold text-gray-900">
+            <p className="text-sm font-semibold text-[#0B2E1F]">
               Save Your Backup Codes
             </p>
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-[#4A6358]">
               Store these codes securely. Each can be used once if you lose
               access to your authenticator.
             </p>
@@ -694,10 +694,10 @@ export default function AuthenticatorManagement(): JSX.Element {
 
           <button
             onClick={() => copyAllCodes(setupData?.backupCodes ?? [])}
-            className="w-full flex items-center justify-center gap-2 py-2 border border-gray-200 text-gray-700 text-xs font-medium rounded-xl hover:bg-gray-50 transition-colors"
+            className="w-full flex items-center justify-center gap-2 py-2 border border-[#DCE6DF] text-[#2E4A3B] text-xs font-medium rounded-xl hover:bg-gray-50 transition-colors"
           >
             {copiedAll ? (
-              <Check size={13} className="text-green-600" />
+              <Check size={13} className="text-[#007A35]" />
             ) : (
               <Copy size={13} />
             )}
@@ -720,10 +720,10 @@ export default function AuthenticatorManagement(): JSX.Element {
           style={{ animation: "fadeSlideIn 0.3s ease" }}
         >
           <div className="text-center space-y-1">
-            <p className="text-sm font-semibold text-gray-900">
+            <p className="text-sm font-semibold text-[#0B2E1F]">
               Enter Verification Code
             </p>
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-[#4A6358]">
               Enter the 6-digit code shown in your authenticator app to confirm
               setup.
             </p>
@@ -747,7 +747,7 @@ export default function AuthenticatorManagement(): JSX.Element {
           <button
             onClick={handleVerifySetup}
             disabled={submitting || verifyCode.length < 6}
-            className="w-full flex items-center justify-center gap-2 py-2.5 bg-green-600 text-white text-sm font-semibold rounded-xl hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="w-full flex items-center justify-center gap-2 py-2.5 bg-[#0B2E1F] text-white text-sm font-semibold rounded-xl hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             {submitting ? <Spinner size={14} /> : <ShieldCheck size={14} />}
             {submitting ? "Verifying…" : "Activate 2FA"}
@@ -762,17 +762,17 @@ export default function AuthenticatorManagement(): JSX.Element {
     const isDisable = actionMode === "disable";
     return (
       <div
-        className="mt-4 border border-gray-200 rounded-2xl p-4 space-y-4 bg-gray-50"
+        className="mt-4 border border-[#DCE6DF] rounded-2xl p-4 space-y-4 bg-[#F6F9F7]"
         style={{ animation: "fadeSlideIn 0.25s ease" }}
       >
         <div className="flex items-start justify-between">
           <div className="space-y-0.5">
-            <p className="text-sm font-semibold text-gray-900">
+            <p className="text-sm font-semibold text-[#0B2E1F]">
               {isDisable
                 ? "Disable Two-Factor Authentication"
                 : "Regenerate Backup Codes"}
             </p>
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-[#4A6358]">
               {isDisable
                 ? "This will remove 2FA from your account. Enter your current authenticator code to proceed."
                 : "All existing backup codes will be invalidated. Enter your authenticator code to generate new ones."}
@@ -780,7 +780,7 @@ export default function AuthenticatorManagement(): JSX.Element {
           </div>
           <button
             onClick={handleCancel}
-            className="text-gray-400 hover:text-gray-700 ml-2 shrink-0"
+            className="text-[#7A8E83] hover:text-gray-700 ml-2 shrink-0"
             aria-label="Cancel action"
           >
             <X size={16} />
@@ -795,7 +795,7 @@ export default function AuthenticatorManagement(): JSX.Element {
         )}
 
         <div className="space-y-2">
-          <label className="text-xs font-medium text-gray-700">
+          <label className="text-xs font-medium text-[#2E4A3B]">
             Authenticator Code
           </label>
           <PinInput
@@ -817,7 +817,7 @@ export default function AuthenticatorManagement(): JSX.Element {
         <div className="flex gap-2">
           <button
             onClick={handleCancel}
-            className="flex-1 py-2 border border-gray-200 text-gray-600 text-xs font-medium rounded-xl hover:bg-gray-100 transition-colors"
+            className="flex-1 py-2 border border-[#DCE6DF] text-[#4A6358] text-xs font-medium rounded-xl hover:bg-[#F6F9F7] transition-colors"
           >
             Cancel
           </button>
@@ -825,7 +825,7 @@ export default function AuthenticatorManagement(): JSX.Element {
             onClick={isDisable ? handleDisable : handleRegenerate}
             disabled={submitting || actionCode.length < 6}
             className={`flex-1 flex items-center justify-center gap-1.5 py-2 text-xs font-semibold rounded-xl disabled:opacity-50 disabled:cursor-not-allowed transition-colors
-              ${isDisable ? "bg-red-600 hover:bg-red-700 text-white" : "bg-green-600 hover:bg-green-700 text-white"}`}
+              ${isDisable ? "bg-red-600 hover:bg-red-700 text-white" : "bg-[#0B2E1F] hover:bg-[#0F5C36] text-white"}`}
           >
             {submitting ? (
               <Spinner size={12} />
@@ -848,16 +848,16 @@ export default function AuthenticatorManagement(): JSX.Element {
   /** Renders the newly generated backup codes after a successful regeneration. */
   const renderNewCodes = (): JSX.Element => (
     <div
-      className="border border-green-200 bg-green-50 rounded-2xl p-4 space-y-3"
+      className="border border-green-200 bg-[#EFFAF3] rounded-2xl p-4 space-y-3"
       style={{ animation: "fadeSlideIn 0.3s ease" }}
     >
       <div className="flex items-center gap-2">
-        <KeyRound size={14} className="text-green-700" />
-        <p className="text-sm font-semibold text-green-800">
+        <KeyRound size={14} className="text-[#007A35]" />
+        <p className="text-sm font-semibold text-[#0B2E1F]">
           New Backup Codes Generated
         </p>
       </div>
-      <p className="text-xs text-green-700">
+      <p className="text-xs text-[#007A35]">
         Save these codes immediately. Your old codes are no longer valid.
       </p>
       <div className="grid grid-cols-2 gap-2">
@@ -867,14 +867,14 @@ export default function AuthenticatorManagement(): JSX.Element {
       </div>
       <button
         onClick={() => copyAllCodes(newBackupCodes)}
-        className="w-full flex items-center justify-center gap-2 py-2 border border-green-300 text-green-700 text-xs font-medium rounded-xl hover:bg-green-100 transition-colors"
+        className="w-full flex items-center justify-center gap-2 py-2 border border-green-300 text-[#007A35] text-xs font-medium rounded-xl hover:bg-green-100 transition-colors"
       >
         {copiedAll ? <Check size={12} /> : <Copy size={12} />}
         {copiedAll ? "Copied!" : "Copy all"}
       </button>
       <button
         onClick={() => setNewBackupCodes([])}
-        className="w-full py-2 text-xs text-gray-500 hover:text-gray-700 transition-colors"
+        className="w-full py-2 text-xs text-[#4A6358] hover:text-gray-700 transition-colors"
       >
         Dismiss
       </button>
@@ -907,17 +907,17 @@ export default function AuthenticatorManagement(): JSX.Element {
 
       <div className="min-h-screen bg-white font-sans">
         {/* ── Page Header ── */}
-        <div className="border-b border-gray-200 px-4 sm:px-6 lg:px-8 py-4">
+        <div className="border-b border-[#DCE6DF] px-4 sm:px-6 lg:px-8 py-4">
           <div className="max-w-2xl mx-auto flex items-center justify-between">
             <div>
-              <h1 className="text-sm font-semibold text-gray-900">
+              <h1 className="text-sm font-semibold text-[#0B2E1F]">
                 Authenticator Management
               </h1>
-              <p className="text-xs text-gray-500 mt-0.5">
+              <p className="text-xs text-[#4A6358] mt-0.5">
                 Manage two-factor authentication for your account
               </p>
             </div>
-            <div className="hidden lg:flex items-center gap-1.5 text-xs text-gray-500">
+            <div className="hidden lg:flex items-center gap-1.5 text-xs text-[#4A6358]">
               <Lock size={11} />
               <span>Account Security</span>
             </div>
@@ -952,7 +952,7 @@ export default function AuthenticatorManagement(): JSX.Element {
           {/* Setup wizard */}
           {pageState === "setup" && (
             <div
-              className="border border-gray-200 rounded-2xl p-5 bg-white shadow-sm"
+              className="border border-[#DCE6DF] rounded-2xl p-5 bg-white shadow-sm"
               style={{ animation: "fadeSlideIn 0.3s ease" }}
             >
               {renderSetup()}
@@ -966,15 +966,15 @@ export default function AuthenticatorManagement(): JSX.Element {
               style={{ animation: "fadeSlideIn 0.3s ease" }}
             >
               {/* Hero card */}
-              <div className="border-2 border-dashed border-gray-200 rounded-2xl p-6 text-center space-y-3">
-                <div className="inline-flex items-center justify-center w-14 h-14 bg-gray-100 rounded-2xl mx-auto">
-                  <Shield size={26} className="text-gray-400" />
+              <div className="border-2 border-dashed border-[#DCE6DF] rounded-2xl p-6 text-center space-y-3">
+                <div className="inline-flex items-center justify-center w-14 h-14 bg-[#F6F9F7] rounded-2xl mx-auto">
+                  <Shield size={26} className="text-[#7A8E83]" />
                 </div>
                 <div>
-                  <p className="text-base font-semibold text-gray-900">
+                  <p className="text-base font-semibold text-[#0B2E1F]">
                     Two-Factor Authentication
                   </p>
-                  <p className="text-xs text-gray-500 mt-1 max-w-sm mx-auto">
+                  <p className="text-xs text-[#4A6358] mt-1 max-w-sm mx-auto">
                     Add an extra layer of security to your account by requiring
                     a one-time code from your phone when you log in or other
                     services requiring additional verification.
@@ -984,8 +984,8 @@ export default function AuthenticatorManagement(): JSX.Element {
               </div>
 
               {/* Feature list */}
-              <div className="border border-gray-200 rounded-2xl p-4 space-y-3">
-                <p className="text-xs font-semibold text-gray-700 uppercase tracking-wider">
+              <div className="border border-[#DCE6DF] rounded-2xl p-4 space-y-3">
+                <p className="text-xs font-semibold text-[#2E4A3B] uppercase tracking-wider">
                   What you get
                 </p>
                 {[
@@ -1006,14 +1006,14 @@ export default function AuthenticatorManagement(): JSX.Element {
                   },
                 ].map((f) => (
                   <div key={f.title} className="flex gap-3 items-start">
-                    <div className="w-7 h-7 bg-green-50 text-green-600 rounded-lg flex items-center justify-center shrink-0">
+                    <div className="w-7 h-7 bg-[#EFFAF3] text-[#007A35] rounded-lg flex items-center justify-center shrink-0">
                       {f.icon}
                     </div>
                     <div>
-                      <p className="text-xs font-medium text-gray-900">
+                      <p className="text-xs font-medium text-[#0B2E1F]">
                         {f.title}
                       </p>
-                      <p className="text-[11px] text-gray-500">{f.desc}</p>
+                      <p className="text-[11px] text-[#4A6358]">{f.desc}</p>
                     </div>
                   </div>
                 ))}
@@ -1023,7 +1023,7 @@ export default function AuthenticatorManagement(): JSX.Element {
               <button
                 onClick={handleStartEnable}
                 disabled={submitting}
-                className="w-full flex items-center justify-center gap-2 py-3 bg-green-600 hover:bg-green-700 text-white font-semibold text-sm rounded-xl disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm"
+                className="w-full flex items-center justify-center gap-2 py-3 bg-[#0B2E1F] hover:bg-[#0F5C36] text-white font-semibold text-sm rounded-xl disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm"
                 aria-label="Enable two-factor authentication"
               >
                 {submitting ? <Spinner size={14} /> : <ShieldCheck size={14} />}
@@ -1041,18 +1041,18 @@ export default function AuthenticatorManagement(): JSX.Element {
               style={{ animation: "fadeSlideIn 0.3s ease" }}
             >
               {/* Status hero */}
-              <div className="border border-green-200 bg-green-50 rounded-2xl p-5 flex items-start gap-4">
-                <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center shrink-0">
-                  <ShieldCheck size={22} className="text-green-600" />
+              <div className="border border-green-200 bg-[#EFFAF3] rounded-2xl p-5 flex items-start gap-4">
+                <div className="w-12 h-12 bg-[#E3F3E8] rounded-xl flex items-center justify-center shrink-0">
+                  <ShieldCheck size={22} className="text-[#007A35]" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <p className="text-sm font-semibold text-gray-900">
+                    <p className="text-sm font-semibold text-[#0B2E1F]">
                       Two-Factor Authentication
                     </p>
                     {renderStatusBadge()}
                   </div>
-                  <p className="text-xs text-gray-600 mt-1">
+                  <p className="text-xs text-[#4A6358] mt-1">
                     Your account is protected. You&apos;ll be prompted for a
                     code when logging in from new devices.
                   </p>
@@ -1060,19 +1060,19 @@ export default function AuthenticatorManagement(): JSX.Element {
               </div>
 
               {/* Backup codes status */}
-              <div className="border border-gray-200 rounded-2xl p-4 flex items-center gap-4">
-                <div className="w-10 h-10 bg-gray-100 rounded-xl flex items-center justify-center shrink-0">
-                  <KeyRound size={17} className="text-gray-600" />
+              <div className="border border-[#DCE6DF] rounded-2xl p-4 flex items-center gap-4">
+                <div className="w-10 h-10 bg-[#F6F9F7] rounded-xl flex items-center justify-center shrink-0">
+                  <KeyRound size={17} className="text-[#4A6358]" />
                 </div>
                 <div className="flex-1">
-                  <p className="text-xs font-semibold text-gray-900">
+                  <p className="text-xs font-semibold text-[#0B2E1F]">
                     Backup Codes
                   </p>
                   <p
                     className={`text-xs mt-0.5 ${
                       (status?.backupCodesCount ?? 0) <= 3
                         ? "text-amber-600"
-                        : "text-gray-500"
+                        : "text-[#4A6358]"
                     }`}
                   >
                     {status?.backupCodesCount ?? 0} code
@@ -1096,7 +1096,7 @@ export default function AuthenticatorManagement(): JSX.Element {
                     setActionMode("regenerate");
                     setError("");
                   }}
-                  className="flex items-center justify-center gap-2 py-2.5 border border-gray-200 text-gray-700 text-xs font-semibold rounded-xl hover:bg-gray-50 hover:border-gray-300 transition-colors"
+                  className="flex items-center justify-center gap-2 py-2.5 border border-[#DCE6DF] text-[#2E4A3B] text-xs font-semibold rounded-xl hover:bg-gray-50 hover:border-gray-300 transition-colors"
                   aria-label="Regenerate backup codes"
                 >
                   <RefreshCw size={13} /> Regenerate Backup Codes
@@ -1114,8 +1114,8 @@ export default function AuthenticatorManagement(): JSX.Element {
               </div>
 
               {/* How it works */}
-              <div className="border border-gray-200 rounded-2xl p-4 space-y-2">
-                <p className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider">
+              <div className="border border-[#DCE6DF] rounded-2xl p-4 space-y-2">
+                <p className="text-[10px] font-semibold text-[#4A6358] uppercase tracking-wider">
                   How it works
                 </p>
                 {[
@@ -1136,7 +1136,7 @@ export default function AuthenticatorManagement(): JSX.Element {
                     <span className="w-5 h-5 bg-gray-900 text-white text-[10px] font-bold rounded-full flex items-center justify-center shrink-0 mt-0.5">
                       {s.n}
                     </span>
-                    <p className="text-xs text-gray-600">{s.text}</p>
+                    <p className="text-xs text-[#4A6358]">{s.text}</p>
                   </div>
                 ))}
               </div>
@@ -1146,9 +1146,9 @@ export default function AuthenticatorManagement(): JSX.Element {
           {/* Enabled — action confirmation panel open */}
           {pageState === "enabled" && actionMode && (
             <div style={{ animation: "fadeSlideIn 0.25s ease" }}>
-              <div className="border border-green-100 bg-green-50 rounded-2xl p-3 flex items-center gap-3 mb-4">
-                <ShieldCheck size={16} className="text-green-600" />
-                <p className="text-xs font-medium text-green-800">
+              <div className="border border-green-100 bg-[#EFFAF3] rounded-2xl p-3 flex items-center gap-3 mb-4">
+                <ShieldCheck size={16} className="text-[#007A35]" />
+                <p className="text-xs font-medium text-[#0B2E1F]">
                   2FA is currently active on your account.
                 </p>
                 <div className="ml-auto">{renderStatusBadge()}</div>
@@ -1165,7 +1165,7 @@ export default function AuthenticatorManagement(): JSX.Element {
             <div className="flex items-center justify-between pt-2 border-t border-gray-100">
               <button
                 onClick={loadStatus}
-                className="flex items-center gap-1.5 text-xs text-gray-400 hover:text-gray-700 transition-colors"
+                className="flex items-center gap-1.5 text-xs text-[#7A8E83] hover:text-gray-700 transition-colors"
                 aria-label="Refresh 2FA status"
               >
                 <RotateCcw size={11} /> Refresh status
@@ -1174,7 +1174,7 @@ export default function AuthenticatorManagement(): JSX.Element {
                 href="https://support.google.com/accounts/answer/1066447"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-xs text-gray-400 hover:text-gray-700 transition-colors"
+                className="flex items-center gap-1.5 text-xs text-[#7A8E83] hover:text-gray-700 transition-colors"
               >
                 <Info size={11} /> Authenticator app help
               </a>

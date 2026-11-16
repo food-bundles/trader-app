@@ -1,5 +1,5 @@
 "use client";
-import { Poppins } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { TraderSidebar } from "./_components/trader-sidebar";
 import { TraderHeader } from "./_components/trader-header";
@@ -8,7 +8,21 @@ import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { ImageKitProvider } from "@/components/ImageKitProvider";
 
-const poppins = Poppins({ subsets: ["latin"], weight: "400" });
+// The food.rw fonts, self-hosted: Nunito Sans for text, Inter Tight for headings (.fb-display)
+const nunitoSans = localFont({
+  src: "./fonts/nunito-sans-latin-var.woff2",
+  weight: "200 1000",
+  variable: "--font-nunito-sans",
+  display: "swap",
+  fallback: ["system-ui", "arial", "sans-serif"],
+});
+const interTight = localFont({
+  src: "./fonts/inter-tight-latin-var.woff2",
+  weight: "100 900",
+  variable: "--font-inter-tight",
+  display: "swap",
+});
+const fontClasses = `${nunitoSans.className} ${nunitoSans.variable} ${interTight.variable}`;
 
 export default function RootLayout({
   children,
@@ -61,17 +75,17 @@ export default function RootLayout({
   if (isAgreementPage || isLoginPage || isForgotPasswordPage) {
     return (
       <html lang="en">
-        <body className={poppins.className} suppressHydrationWarning>{children}</body>
+        <body className={fontClasses} suppressHydrationWarning>{children}</body>
       </html>
     );
   }
 
   return (
     <html lang="en">
-      <body className={poppins.className} suppressHydrationWarning>
+      <body className={fontClasses} suppressHydrationWarning>
         <NotificationProvider>
           <ImageKitProvider>
-            <div className="flex h-screen bg-white">
+            <div className="flex h-screen bg-[#F6F9F7] text-[#0B2E1F]">
               <div
                 className={`${
                   sidebarOpen ? "translate-x-0" : "-translate-x-full"
@@ -85,21 +99,21 @@ export default function RootLayout({
 
               {sidebarOpen && (
                 <div
-                  className="fixed inset-0 z-40 md:hidden"
+                  className="fixed inset-0 z-40 bg-[#0B2E1F]/40 md:hidden"
                   onClick={() => setSidebarOpen(false)}
                 />
               )}
 
               <div className="flex-1 flex flex-col min-w-0 overflow-y-auto">
-                <div className="bg-green-500 w-full shrink-0">
+                <div className="sticky top-0 z-30 w-full shrink-0">
                   <TraderHeader
                     onMenuClick={() => setSidebarOpen(!sidebarOpen)}
                     sidebarOpen={sidebarOpen}
                   />
                 </div>
 
-                <main className="flex-1 bg-gray-100 overflow-y-auto">
-                  <div className="min-h-full py-4">{children}</div>
+                <main className="flex-1 bg-[#F6F9F7]">
+                  <div className="min-h-full py-5">{children}</div>
                 </main>
               </div>
             </div>

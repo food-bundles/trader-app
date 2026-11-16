@@ -146,20 +146,20 @@ export function WithdrawModal({ isOpen, onClose, onSuccess }: WithdrawModalProps
               onValueChange={handlePaymentMethodChange}
             >
               <SelectTrigger className={`w-full h-10 ${
-                formData.paymentMethod === "momo" ? "text-green-600" :
-                formData.paymentMethod === "momopay" ? "text-green-600" :
+                formData.paymentMethod === "momo" ? "text-[#007A35]" :
+                formData.paymentMethod === "momopay" ? "text-[#007A35]" :
                 formData.paymentMethod === "bank" ? "text-blue-600" : ""
               }`}>
                 <SelectValue placeholder="Select payment method" />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="momo">
-                  <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                  <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-[#E3F3E8] text-[#0B2E1F]">
                     MoMo
                   </span>
                 </SelectItem>
                 <SelectItem value="momopay">
-                  <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                  <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-[#E3F3E8] text-[#0B2E1F]">
                     MoMo Pay
                   </span>
                 </SelectItem>
@@ -196,7 +196,7 @@ export function WithdrawModal({ isOpen, onClose, onSuccess }: WithdrawModalProps
             <Button type="button" variant="outline" onClick={onClose} className="flex-1">
               Cancel
             </Button>
-            <Button type="submit" disabled={loading} className="flex-1 bg-green-600 hover:bg-green-700">
+            <Button type="submit" disabled={loading} className="flex-1 bg-[#0B2E1F] hover:bg-[#0F5C36]">
               {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               Submit Request
             </Button>
