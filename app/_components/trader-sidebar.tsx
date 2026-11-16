@@ -22,6 +22,7 @@ import { OptimizedImage } from "@/components/OptimizedImage";
 import { MdSystemSecurityUpdate } from "react-icons/md";
 import { authService } from "../services/authService";
 import NotificationsDrawer from "./notificationDrawer";
+import { RoleSwitchMenu } from "./role-switch-menu";
 
 const menuItems = [
   { icon: LayoutDashboard, label: "Dashboard", href: "/" },
@@ -280,6 +281,7 @@ export function TraderSidebar({ isOpen, onClose }: TraderSidebarProps) {
                       </div>
                     )}
                   </div>
+                  <RoleSwitchMenu />
                   <button
                     onClick={handleLogout}
                     disabled={isLoggingOut}
