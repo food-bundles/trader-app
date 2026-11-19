@@ -103,7 +103,7 @@ export function RoleSwitchMenu() {
       ))}
       {mine.length > 1 && (
         <label className="flex flex-col gap-1 px-3 py-2 text-[11px] font-bold uppercase tracking-[1px] text-[#4A6358]">
-          Account opened at login
+          Default Login Account
           <select
             value={defaultRole}
             onChange={(e) => saveDefault(e.target.value)}

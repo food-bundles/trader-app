@@ -3,7 +3,10 @@
 import { ColumnDef } from "@tanstack/react-table";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { MoreHorizontal, Eye, CheckCircle, Lock, Unlock } from "lucide-react";
+import { MoreHorizontal, Eye, CheckCircle, Lock, Unlock, HandCoins, Undo2 } from "lucide-react";
+import { toast } from "sonner";
+import { FundLoanModal } from "./FundLoanModal";
+import { traderService } from "@/app/services/traderService";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -18,8 +21,23 @@ import { LoanSession } from "@/app/services/traderService";
 const ActionsCell = ({ loan }: { loan: LoanSession }) => {
   const [showApproveModal, setShowApproveModal] = useState(false);
   const [showVoucherModal, setShowVoucherModal] = useState(false);
-  const canApprove = loan.status === "ACCEPTED";
+  const [showFundModal, setShowFundModal] = useState(false);
+  const stage = loan.traderStage;
+  const canFund = stage === "OPEN";
+  // Approving disburses the loan: only once the customer signed your terms
+  const canApprove = loan.status === "ACCEPTED" && stage === "READY_TO_APPROVE";
+  const canRelease = loan.status === "ACCEPTED" && stage !== "OPEN";
   const canView = loan.status !== "ACCEPTED" && loan.status !== "REQUESTED";
+
+  const release = async () => {
+    try {
+      await traderService.releaseLoan(loan.id);
+      toast.success("Loan released: other traders can fund it");
+      window.location.reload();
+    } catch (error) {
+      toast.error((error as { response?: { data?: { message?: string } } }).response?.data?.message || "Couldn't release this loan");
+    }
+  };
 
   return (
     <>
@@ -30,13 +48,25 @@ const ActionsCell = ({ loan }: { loan: LoanSession }) => {
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
+          {canFund && (
+            <DropdownMenuItem onClick={() => setShowFundModal(true)}>
+              <HandCoins className="mr-2 h-4 w-4" />
+              Fund this loan
+            </DropdownMenuItem>
+          )}
           <DropdownMenuItem
             onClick={() => canApprove && setShowApproveModal(true)}
             disabled={!canApprove}
           >
             <CheckCircle className="mr-2 h-4 w-4" />
-            Approve
+            Approve &amp; disburse
           </DropdownMenuItem>
+          {canRelease && (
+            <DropdownMenuItem onClick={release}>
+              <Undo2 className="mr-2 h-4 w-4" />
+              Release to other traders
+            </DropdownMenuItem>
+          )}
           <DropdownMenuItem
             disabled={!canView}
             onClick={() => canView && setShowVoucherModal(true)}
@@ -53,6 +83,15 @@ const ActionsCell = ({ loan }: { loan: LoanSession }) => {
         loan={loan}
         onSuccess={() => {
           setShowApproveModal(false);
+          window.location.reload();
+        }}
+      />
+      <FundLoanModal
+        isOpen={showFundModal}
+        onClose={() => setShowFundModal(false)}
+        loan={loan}
+        onSuccess={() => {
+          setShowFundModal(false);
           window.location.reload();
         }}
       />
@@ -148,6 +187,23 @@ export const loanColumns: ColumnDef<LoanSession>[] = [
           {pan.replace(/(.{4})/g, "$1 ").trim()}
         </span>
       );
+    },
+  },
+  {
+    id: "stage",
+    header: "Stage",
+    cell: ({ row }) => {
+      const stage = row.original.traderStage;
+      if (!stage || !["REQUESTED", "ACCEPTED"].includes(row.original.status)) {
+        return <span className="text-xs text-[#7A8E83]">—</span>;
+      }
+      const map = {
+        OPEN: ["Open: fund it", "bg-blue-100 text-blue-800"],
+        WAITING_FOR_SIGNATURE: ["Customer signing", "bg-amber-100 text-amber-800"],
+        READY_TO_APPROVE: ["Ready to approve", "bg-[#E3F3E8] text-[#007A35]"],
+      } as const;
+      const [label, cls] = map[stage];
+      return <Badge className={cls}>{label}</Badge>;
     },
   },
   {

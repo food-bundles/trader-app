@@ -55,6 +55,8 @@ export interface LoanApplication {
 export interface LoanSession {
   id: string;
   rrn: string;
+  /** For this trader: OPEN (any trader can fund it), WAITING_FOR_SIGNATURE (taken, customer signs next), READY_TO_APPROVE */
+  traderStage?: "OPEN" | "WAITING_FOR_SIGNATURE" | "READY_TO_APPROVE";
   restaurantId: string;
   requestedAmount: number;
   approvedAmount?: number;
@@ -276,6 +278,20 @@ export const traderService = {
       success: response.data.success,
       data: response.data.data || response.data,
     };
+  },
+
+  /** Take an open loan (others stop seeing it); the customer signs your terms next */
+  claimLoan: async (sessionId: string, data: { approvalPercentage: number; repaymentDays: number }) => {
+    const axiosClient = createAxiosClient();
+    const response = await axiosClient.post(`/vouchers/sessions/${sessionId}/claim`, data);
+    return response.data;
+  },
+
+  /** Let a loan you took go back to every trader (before approving it) */
+  releaseLoan: async (sessionId: string) => {
+    const axiosClient = createAxiosClient();
+    const response = await axiosClient.post(`/vouchers/sessions/${sessionId}/release`);
+    return response.data;
   },
 
   approveLoan: async (sessionId: string, data: {

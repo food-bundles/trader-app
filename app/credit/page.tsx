@@ -41,7 +41,7 @@ export default function LoansPage() {
       <DataTable
         columns={loanColumns}
         data={loans}
-        title="voucher Applications"
+        title="Loans to fund"
         showExport={true}
         showSearch={true}
         showColumnVisibility={true}
