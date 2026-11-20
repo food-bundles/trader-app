@@ -5,7 +5,7 @@ import { ICreateFarmerData, ICreateRestaurantData, ILoginData } from "@/lib/type
 import createAxiosClient, { setToken, removeToken } from "../hooks/axiosClient";
 
 export const authService = {
-  login: async (loginData: ILoginData) => {
+  login: async (loginData: ILoginData) => { 
     const axiosClient = createAxiosClient();
     const response = await axiosClient.post("/login", loginData);
 
