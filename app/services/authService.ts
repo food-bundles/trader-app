@@ -11,7 +11,7 @@ export const authService = {
 
     if (response.data.success && response.data.token) {
       if (typeof window !== "undefined") {
-        setToken(response.data.token);
+        setToken(response.data.token);  
 
         const user = response.data.user || response.data.data?.user;
         if (user) {
