@@ -34,6 +34,7 @@ export default function RootLayout({
   const isAgreementPage = pathname === "/agreement";
   const isLoginPage = pathname === "/login";
   const isForgotPasswordPage = pathname === "/forgot-password";
+  const isSessionPage = pathname === "/session";
 
   useEffect(() => {
     // Sync token from localStorage to cookies on app load
@@ -72,7 +73,7 @@ export default function RootLayout({
     return () => window.removeEventListener('resize', checkScreenSize);
   }, []);
 
-  if (isAgreementPage || isLoginPage || isForgotPasswordPage) {
+  if (isAgreementPage || isLoginPage || isForgotPasswordPage || isSessionPage) {
     return (
       <html lang="en">
         <body className={fontClasses} suppressHydrationWarning>{children}</body>

@@ -23,29 +23,7 @@ import { WithdrawRequests } from "./_components/WithdrawRequests";
 import toast from "react-hot-toast";
 import { formatDateTime } from "@/lib/reusableFunctions";
 import Link from "next/link";
-import { Suspense } from "react";
-import { useSearchParams } from "next/navigation";
-import { setToken } from "./hooks/axiosClient";
 import Image from "next/image";
-
-function TokenHandler() {
-  const searchParams = useSearchParams();
-
-  useEffect(() => {
-    const token = searchParams.get("token");
-    if (token) {
-      const secureAttribute = process.env.NODE_ENV === "production" ? "secure;" : "";
-      document.cookie = `auth-token=${encodeURIComponent(token)}; path=/; max-age=86400; ${secureAttribute} samesite=lax`;
-      localStorage.setItem("auth-token", token);
-      setToken(token);
-      const url = new URL(window.location.href);
-      url.searchParams.delete("token");
-      window.history.replaceState({}, "", url.toString());
-    }
-  }, [searchParams]);
-
-  return null;
-}
 
 function TraderWalletCard({
   wallet,
@@ -264,9 +242,6 @@ export default function TraderDashboardPage() {
 
   return (
     <>
-      <Suspense fallback={null}>
-        <TokenHandler />
-      </Suspense>
       <div className="px-4 pb-6 sm:px-6">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <p className="m-0 text-[15px] text-[#4A6358]">
