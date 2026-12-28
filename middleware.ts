@@ -5,21 +5,6 @@ import jwt from "jsonwebtoken";
 
 export async function middleware(req: NextRequest) {
   const pathname = req.nextUrl.pathname;
-  const tokenParam = req.nextUrl.searchParams.get('token');
-
-  // If token is in URL parameter, allow the request to proceed
-  // The client-side will handle saving to localStorage and cookies
-  if (tokenParam) {
-    const response = NextResponse.next();
-    response.cookies.set('auth-token', tokenParam, {
-      path: '/',
-      maxAge: 86400,
-      httpOnly: false,
-      sameSite: 'lax',
-    });
-    return response;
-  }
-
   const token = req.cookies.get("auth-token")?.value;
 
   if (!token) {
@@ -77,6 +62,6 @@ export async function middleware(req: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!login|forgot-password|agreement|api|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    "/((?!login|session|forgot-password|agreement|api|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
   ],
 };
