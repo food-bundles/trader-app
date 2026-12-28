@@ -3,11 +3,16 @@
 
 import { ICreateFarmerData, ICreateRestaurantData, ILoginData } from "@/lib/types";
 import createAxiosClient, { setToken, removeToken } from "../hooks/axiosClient";
+import { askSecondCode } from "@/components/second-code-dialog";
+import { signInWithSecondCode } from "@/lib/second-code";
 
 export const authService = {
   login: async (loginData: ILoginData) => { 
     const axiosClient = createAxiosClient();
-    const response = await axiosClient.post("/login", loginData);
+    const response = await signInWithSecondCode(
+      (code) => axiosClient.post("/login", { ...loginData, ...code }),
+      askSecondCode,
+    );
 
     if (response.data.success && response.data.token) {
       if (typeof window !== "undefined") {
